@@ -1,0 +1,24 @@
+{
+  "title": "Zolotarev Spectral Bounds on First-Passage-Time Skewness and Kurtosis in Markov Networks",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wang, Maolin"
+    }
+  ],
+  "description": "Self-contained manuscript (with Appendices S1-S12), standalone Python solvers, 18-check numerical and symbolic verification suites, and 58 supporting Lean 4 (v4.16.0 / Mathlib v4.16.0) lemmas establishing sharp lower and upper bounds on threshold-scaled first-passage-time skewness and excess kurtosis in continuous-time Markov networks, including continuum elliptic envelopes, branched/multicyclic breaking mechanisms, and conditional finite-threshold bias cancellation.",
+  "keywords": [
+    "Markov networks",
+    "first-passage time",
+    "stochastic thermodynamics",
+    "Zolotarev polynomials",
+    "spectral theory",
+    "Wampler-Barato conjecture",
+    "elliptic integrals",
+    "Lean 4"
+  ],
+  "notes": "AI disclosure: Maolin Wang selected and formulated the research topic and takes responsibility for the content; most mathematical proofs were developed with assistance from Gemini 4 Neon, GPT-6.2, and GPT-6.3. Analytic limit interchanges, ODE existence/uniqueness, and Markov stopping-time measure theory remain paper-level proofs in paper/main.pdf."
+}

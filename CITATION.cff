@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+type: software
+title: "Zolotarev Spectral Bounds on First-Passage-Time Skewness and Kurtosis in Markov Networks"
+message: "If you use this manuscript, Python solver suite, or Lean 4 formalization, please cite it using the metadata from this file."
+authors:
+  - family-names: Wang
+    given-names: Maolin
+version: "1.0.0"
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/iiwawii/zolotarev-fpt-bounds"
+url: "https://github.com/iiwawii/zolotarev-fpt-bounds"
+abstract: >-
+  Paper, standalone Python solvers, numerical and symbolic verification suites,
+  and supporting Lean 4 formalization (58 lemmas) establishing sharp lower and
+  upper bounds on threshold-scaled first-passage-time skewness and excess
+  kurtosis in continuous-time Markov networks via Floquet-Chebyshev spectral
+  mapping, Vandermonde-KKT Zolotarev reduction, and continuum elliptic envelopes.
+keywords:
+  - Markov networks
+  - first-passage time
+  - stochastic thermodynamics
+  - Zolotarev polynomials
+  - spectral theory
+  - Wampler-Barato conjecture
+  - elliptic integrals
+  - Lean 4
