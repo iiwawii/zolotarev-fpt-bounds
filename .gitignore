@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+tests/*_report.json
+
+# Lean 4
+lean/.lake/
+lean/build/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*Notes.bib
+paper/*.toc
+paper/*.blg
+paper/*.bbl
+
+# OS
+.DS_Store
+Thumbs.db

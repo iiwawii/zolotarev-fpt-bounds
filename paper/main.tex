@@ -1,0 +1,854 @@
+\documentclass[aps,prl,twocolumn,superscriptaddress,amsmath,amssymb,floatfix]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{amsthm}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\thelemma}{S2.\arabic{lemma}}
+\newtheorem{corollary}{Corollary}
+\renewcommand{\thecorollary}{S\arabic{corollary}}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfauthor={Maolin Wang},pdftitle={Zolotarev Spectral Bounds on First-Passage-Time Skewness and Kurtosis in Markov Networks}]{hyperref}
+
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.78}
+\renewcommand{\dblfloatpagefraction}{0.78}
+
+\begin{document}
+
+\title{Zolotarev Spectral Bounds on \\ First-Passage-Time Skewness and Kurtosis in Markov Networks}
+
+\author{Maolin Wang}
+
+\begin{abstract}
+Higher-order standardized cumulants of first-passage times (FPTs) probe kinetic asymmetry and network topology beyond the thermodynamic uncertainty relation, yet their sharp bounds for arbitrary $N$-state unicyclic Markov networks have remained open conjectures. Mapping the tilted generator onto Chebyshev band polynomials via a Hermitian similarity tilt, together with a Vandermonde--Karush--Kuhn--Tucker reduction, collapses the $2N$-dimensional rate optimization onto one-parameter lower and upper Zolotarev spectral curves. Periodic Jacobi inverse spectral theory and Doob $h$-transforms ensure Markov realizability of every spectral state. This establishes the sharp lower bounds $\min_{1 \le n \le N} s(A/n)$ and $\min_{1 \le n \le N} k(A/n)$ for all $N \ge 2$ and cycle affinities $A > 0$, proving the general-$N$ Wampler--Barato conjectures. Above exact algebraic thresholds $A_S^{(N)*} \uparrow 2\pi/\sqrt{3}$ and $A_K^{(N)*} \uparrow 2\pi/5^{1/4}$, a four-band-edge Pell--Zolotarev quasiconcavity proof yields a continuous symmetry-breaking transition in which each observable selects a unique one-gap Zolotarev state that strictly exceeds every uniform ring with at most $N$ stages. In the continuum limit $N \to \infty$, we obtain explicit elliptic-integral upper envelopes with quadratic onset curvatures $c_S^{(\infty)} = 81\sqrt{2}/(32\pi^2)$ and $c_K^{(\infty)} = 30(3\sqrt{5}-5)/\pi^2$ and exponential excesses $O(A^{3/2}e^{-2A})$ and $O(A^2 e^{-2A})$ over $N=2$. Beyond pure cycles, three mechanisms break the bounds: off-cycle reversible trap blowup, an exact integer four-state $\Theta$ network ($e^A = 7$) violating both floors when both fundamental cycles share the same affinity, and multi-affinity two-channel mixing driving $S_{\mathrm{FPT}}, K_{\mathrm{FPT}} \to -\infty$. Finally, we prove a conditional zero-bias two-threshold differential cumulant cancellation theorem for unicyclic rings and quantify non-monotonic finite-threshold residual bias on multicyclic networks.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In stochastic thermodynamics, the precision of time-integrated currents in nonequilibrium steady states is fundamentally constrained by the thermodynamic uncertainty relation (TUR), which sets a lower bound on current variance in terms of entropy production~\cite{Barato2015,Gingrich2016}. Through the large-deviation duality between finite-time current statistics and first-passage times (FPTs) to an entropy or winding threshold~\cite{Gingrich2017,Garrahan2017}, the TUR translates directly into a universal lower bound on the FPT variance, often called the randomness parameter. Although variance is widely used in biophysical inference, such as estimating step counts of molecular motors, second-order fluctuations alone cannot resolve finer kinetic heterogeneity or distinguish unicyclic from multicyclic architectures. Consequently, recent attention has turned to higher-order standardized cumulants of the FPT distribution: the threshold-scaled skewness $S_{\mathrm{FPT}}$ and excess kurtosis $K_{\mathrm{FPT}}$~\cite{WamplerBarato2022}.
+
+Wampler and Barato introduced a generating-function framework for higher FPT cumulants of entropy production~\cite{WamplerBarato2022} and conjectured exact bounds for arbitrary $N$-state unicyclic Markov networks with cycle affinity $A > 0$. Specifically, they conjectured that $S_{\mathrm{FPT}}$ and $K_{\mathrm{FPT}}$ are bounded below by the lower envelopes $\min_{1 \le n \le N} s(A/n)$ and $\min_{1 \le n \le N} k(A/n)$ of $n$-stage uniform rings, and bounded above by the uniform $N$-state ring ($s(A/N)$ and $k(A/N)$) at sufficiently small affinities, while numerically finding non-uniform upper maxima at stronger driving. Despite extensive numerical evidence, both the general-$N$ lower-bound conjectures and the exact structure of the high-affinity upper-bound transition remained open analytical problems.
+
+In this Letter, we resolve both the lower and upper extremum problems for FPT skewness and excess kurtosis across all pure unicyclic continuous-time Markov networks (bidirectional single-cycle rings without branches, $N \ge 2$, $A > 0$). The central idea is to replace optimization over $2N$ transition rates by a spectral problem for the generator's Floquet discriminant. A Hermitian similarity transformation maps every unicyclic ring onto a tight-binding band polynomial whose spectral gaps directly control the FPT variance. Fixing the variance rules out multi-gap extrema, collapsing the $2N$-dimensional rate space onto two one-parameter Zolotarev curves corresponding to opening either the outermost or innermost spectral gap. Along the outer-gap branch, strict concavity locks the global lower bounds onto uniform subring vertices, proving the Wampler--Barato lower-bound conjectures. Along the inner-gap branch, an exact four-band-edge representation yields strict quasiconcavity for all $N \ge 2$, pinning down the symmetry-breaking phase boundaries $A_S^{(N)*}$ and $A_K^{(N)*}$ and identifying a unique optimal spectral state above threshold. Full proofs and technical details are provided in Appendices~\ref{sec:S1}--\ref{sec:S12}.
+
+\section{Floquet--Chebyshev Spectral Mapping}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig1_spectral_zolotarev.pdf}
+\caption{Normalized Floquet discriminants $R(t)$ vs.\ rescaled spectral coordinate $t/|e_4|$ (where $e_4 < 0$ is the leftmost band edge) for $N = 4$, $A = 4.0$, showing the tight-binding spectral band $[-1,1]$ (shaded) and $R(0) = \cosh(A/2)$. (a)~Uniform 4-state ring Chebyshev polynomial $T_4$ ($h = 1$). (b)~Lower Zolotarev polynomial $Z_{3,h}$ ($h = 2.4$), opening the outermost spectral gap at $\rho_3$. (c)~Upper Zolotarev polynomial $\widetilde{Z}_{4,h}$ ($h = 2.4$), opening the innermost spectral gap at $\rho_1$ and leaving four simple band edges $e_4 < e_3 < \rho_1 < e_2 < e_1 < 0$.}
+\label{fig:spectral}
+\end{figure*}
+
+Consider an ergodic continuous-time Markov jump process $X_t \in \{1,\dots,N\}$ ($N \ge 2$) on a single cycle with forward transition rates $k_i^+ > 0$ ($i \to i+1 \pmod N$), backward rates $k_i^- > 0$ ($i+1 \to i \pmod N$), cycle products $\Gamma_\pm = \prod_{i=1}^N k_i^\pm$, and net thermodynamic driving affinity $A = \ln(\Gamma_+/\Gamma_-) > 0$. Up to time $t$, let $n_{\mathrm{cyc}}(t) \in \mathbb{Z}$ denote the net number of forward $N \to 1$ transitions. In terms of the bounded cycle potential $\phi(i) := \sum_{r=1}^{i-1} \ln(k_r^+/k_r^-)$, the accumulated medium entropy production obeys $\Delta S_{\mathrm{med}}(t) = A\,n_{\mathrm{cyc}}(t) + \phi(X_t) - \phi(X_0)$ jump by jump.
+
+Starting from state $X_0 = 1$, consecutive first arrivals $\tau_n^{\mathrm{cyc}} := \inf\{t \ge 0 : n_{\mathrm{cyc}}(t) = n\}$ to integer windings always land at state $1$, so by the strong Markov property the winding increments $\tau_k^{\mathrm{cyc}} - \tau_{k-1}^{\mathrm{cyc}}$ are independent and identically distributed. Their FPT scaled cumulant generating function (SCGF), $\Lambda_{\mathrm{FPT}}(q) := \lim_{n \to \infty}\frac{1}{n}\ln\mathbb{E}[e^{q\tau_n^{\mathrm{cyc}}}]$, therefore satisfies the two-sided inverse duality $\Lambda_{\mathrm{FPT}}(q) = -\lambda^{-1}(-q)$ around $z = 0$~\cite{Gingrich2017}, where $\lambda(z)$ is the Perron--Frobenius eigenvalue of the $z$-tilted generator $L(z)$ ($k_N^\pm$ weighted by $e^{\pm z}$). Moreover, as proved in Appendix~\ref{sec:S1} via an exponential-tail bound from the Hermitian tilt, analytic continuation from $q \le 0$, and the law of total cumulants for random initial states (including the nonequilibrium steady state), the true medium-entropy hitting time $\tau_{\mathrm{med}}(S_{\mathrm{th}}) := \inf\{t \ge 0 : \Delta S_{\mathrm{med}}(t) \ge S_{\mathrm{th}}\}$ differs from $\tau_{n_0}^{\mathrm{cyc}}$ ($n_0 \approx S_{\mathrm{th}}/A$) only by an $O(1)$ boundary remainder with uniformly finite moments of all orders. Hence their asymptotic cumulants match identically up to $O(1)$ corrections, allowing exact evaluation of the threshold-scaled skewness and excess kurtosis via $g(u) := \Lambda_{\mathrm{FPT}}(u/\bar{\tau})$ (where $\bar{\tau} = 1/\lambda'(0)$ is the mean cycle time) and $T_k := g^{(k)}(0)$ ($T_1 = 1$):
+\begin{equation}
+S_{\mathrm{FPT}} := \sqrt{A}\,\frac{T_3}{T_2^{3/2}}, \qquad K_{\mathrm{FPT}} := A\,\frac{T_4}{T_2^2}.
+\label{eq:SK_def}
+\end{equation}
+
+To expose the spectral geometry of the ring, we introduce the characteristic polynomial $\det(tI - L(0)) = t^N + c_{N-1}t^{N-1} + \dots + c_1 t$ and the normalized Floquet discriminant
+\begin{equation}
+R(t) := \frac{\det(tI - L(0)) + \Gamma_+ + \Gamma_-}{2\sqrt{\Gamma_+\Gamma_-}}.
+\label{eq:R_def}
+\end{equation}
+Expanding $\det(tI - L(z))$ around the cycle shows that eigenvalues $t$ of $L(z)$ satisfy the exact Floquet dispersion relation $R(t) = \cosh(z + A/2)$ (Appendix~\ref{sec:S1}). Applying a similarity tilt $D = \operatorname{diag}(d_1,\dots,d_N)$ with $d_{i+1}/d_i = \sqrt{k_i^+/k_i^-}$ transforms $L(-A/2 + i\theta)$ into a one-dimensional Hermitian tight-binding Hamiltonian $H_\theta := D^{-1}L(-A/2 + i\theta)D$ threaded by Bloch phase $\theta \in \mathbb{R}$, which is strictly negative definite for every $\theta$ (Appendix~\ref{sec:S1}).
+
+Because $H_\theta$ is Hermitian and negative definite for all $\theta \in [0,\pi]$, every band solution $R(t) = \cos\theta$ has $N$ real strictly negative roots. Consequently, $R$ belongs to the \emph{Chebyshev band-polynomial class} $\mathcal{P}_N(A)$: $\deg R = N$, $R(0) = \cosh(A/2) > 1$, $\alpha := R'(0) > 0$, and $R$ has $N-1$ simple separated critical points $0 > \rho_1 > \dots > \rho_{N-1}$ with alternating extrema $(-1)^j R(\rho_j) \ge 1$ lying outside the spectral band $(-1,1)$ (Fig.~\ref{fig:spectral}). Passing to the normalized gauge $\widehat{R}(t) := R(t/\alpha)$ ($\widehat{R}'(0) = 1$) with inverse critical points $r_j := 1/(\alpha|\rho_j|) > 0$, setting $s := \sinh(A/2)$, $c := \coth(A/2)$, and defining $u_k := \frac{s^{k-1}}{k}\, e_{k-1}(r_1,\dots,r_{N-1})$ via elementary symmetric polynomials, inverting $R(t) = \cosh(z+A/2)$ yields $g(u) = \frac{A}{2} - \operatorname{arccosh}(\widehat{R}(-su))$ and exact closed-form cumulants:
+\begin{equation}
+\begin{aligned}
+T_2 &= v := c - 2u_2 > 0, \qquad T_3 = 3cv - 1 + 6u_3, \\
+T_4 &= 3cv^2 + (12c^2 - 6)v - 3c + 24(cu_3 - u_4).
+\end{aligned}
+\label{eq:T234}
+\end{equation}
+In particular, in the normalized gauge a uniform $n$-state ring corresponds to the shifted Chebyshev polynomial $R_n(t) = T_n(\cosh\frac{A}{2n} + \beta_n t)$ with $\beta_n = \frac{\sinh(A/2n)}{n\sinh(A/2)}$, for which the scaled variance is $v_n := \frac{1}{n}\coth\frac{A}{2n}$ and the skewness and excess kurtosis take the well-known closed forms~\cite{WamplerBarato2022}
+\begin{equation}
+s(a) := \sqrt{a}\,\frac{3c_a^2 - 1}{c_a^{3/2}}, \qquad k(a) := a\!\left(15c_a - \frac{9}{c_a}\right),
+\label{eq:unif_sk}
+\end{equation}
+with $a = A/n$ and $c_a := \coth(a/2)$.
+
+\section{Zolotarev Reduction and Realizability}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig2_variance_extremals.pdf}
+\caption{Feasible region of (a) skewness $S_{\mathrm{FPT}}$ and (b) excess kurtosis $K_{\mathrm{FPT}}$ vs.\ scaled variance $v = T_2$ for $N = 4$, $A = 6.0$. Pale gray dots: $2{,}500$ random positive-rate 4-state Markov rings. Solid blue curve: piecewise lower Zolotarev boundary $Z_{m,h}$ ($m = 3, 2, 1$), anchored by uniform $n$-ring vertices (white circles). Solid red curve: strictly quasiconcave upper Zolotarev boundary $\widetilde{Z}_{4,h}$, attaining a unique global maximum (red diamond) strictly above the uniform-ring envelope $\max_{n \le 4}$ (dotted line).}
+\label{fig:feasible}
+\end{figure*}
+
+Equations~\eqref{eq:SK_def} and \eqref{eq:T234} yield a direct reduction: $T_2, T_3, T_4$ depend on the $2N$ transition rates $k_i^\pm$ exclusively through the $N-1$ spectral parameters of the normalized polynomial $\widehat{R} \in \mathcal{P}_N^{\mathrm{norm}}(A)$. Conversely, periodic Jacobi inverse spectral theory~\cite{vanMoerbeke1976,Teschl2000,Simon2011} together with a Perron--Frobenius Doob $h$-transform proves that \emph{every} polynomial in $\mathcal{P}_N(A)$ corresponds to at least one genuine strictly positive-rate $N$-state Markov ring with affinity $A$, with explicit closed-form rate families available for $N = 2, 3$ (Appendix~\ref{sec:S6}). Hence optimizing $S_{\mathrm{FPT}}$ and $K_{\mathrm{FPT}}$ over all pure unicyclic Markov networks is strictly equivalent to extremizing them over $\mathcal{P}_N^{\mathrm{norm}}(A)$.
+
+To parameterize $\mathcal{P}_d^{\mathrm{norm}}(A)$ ($d \le N$), we use the $d-1$ band-gap amplitudes $g_j := (-1)^j R(\rho_j) \ge 1$ via $\Phi_d(R) = (g_1,\dots,g_{d-1})$. As established in Appendix~\ref{sec:S2} via Vandermonde Jacobian invertibility, compactness estimates, uniqueness of the uniform Chebyshev point $(1,\dots,1)$, and covering-space theory, $\Phi_d$ maps $\mathcal{P}_d^{\mathrm{norm}}(A)$ bijectively onto $[1,\infty)^{d-1}$. Widening any spectral gap strictly increases the variance ($\partial v/\partial g_j > 0$). Thus the uniform $d$-state rings partition the achievable variance interval into nested subintervals:
+\begin{equation}
+\begin{aligned}\relax
+[v_N, v_1] &= \bigcup_{m=1}^{N-1}[v_{m+1}, v_m], \\
+v_1 > v_2 &> \dots > v_N > 0.
+\end{aligned}
+\label{eq:v_partition}
+\end{equation}
+Holding any $d-2$ inner gap amplitudes fixed while sending the outermost gap $g_{d-1} = h \to \infty$ decouples the fastest relaxation mode ($\rho_{d-1} \to -\infty$, $r_{d-1} \to 0$) and reduces the effective degree by one in the closure $\overline{\mathcal{P}}_N(A)$ (Fig.~\ref{fig:spectral}).
+
+Now fix the scaled variance $v \in (v_N, v_1)$, which locks $u_2 = (c-v)/2$. By Eq.~\eqref{eq:T234}, minimizing or maximizing $S_{\mathrm{FPT}}$ and $K_{\mathrm{FPT}}$ at fixed $v$ reduces to extremizing $u_3$ and $\phi := c u_3 - u_4$, respectively. A Vandermonde Karush--Kuhn--Tucker (KKT) analysis (Appendix~\ref{sec:S3}) solves this fixed-variance problem completely for every $N \ge 2$:
+\begin{enumerate}
+\item If two or more spectral gaps were open simultaneously ($|\mathcal{A}| \le d - 3$ active constraints $g_j = 1$), applying the implicit function theorem along the degree-$d$ tangent polynomial $P(t) = t^3 \prod_{j \in \mathcal{A}}(1 - t/\rho_j)$ yields a constant-variance perturbation inside $\mathcal{P}_d^{\mathrm{norm}}(A)$ along which both $u_3$ and $\phi$ change strictly to first order. Hence any fixed-$v$ extremum can open \emph{at most one} spectral gap ($|\mathcal{A}| = d - 2$).
+\item Evaluating the unique KKT multipliers via Lagrange interpolation on $\mathcal{A}$ shows that all multipliers for $u_3$ and $\phi$ share the exact alternating sign pattern $(-1)^{j + \operatorname{pos}_{\mathcal{A}}(j)}$, where $\operatorname{pos}_{\mathcal{A}}(j)$ is the rank of $j$ in $\mathcal{A}$ (because $1 - \frac{s}{c}\sum_{l \in \mathcal{A}\setminus\{j\}} r_l > v/c > 0$). Dual feasibility therefore uniquely selects which single gap opens:
+\begin{itemize}
+\item \emph{Lower envelope}: Dual nonnegativity selects the \emph{outermost} gap ($j_0 = d-1$). Since $v \in (v_{m+1}, v_m)$ restricts the degree to $d = m+1$, the unique global minimizer of both $S_{\mathrm{FPT}}$ and $K_{\mathrm{FPT}}$ at fixed $v$ is the degree-$(m+1)$ \emph{lower Zolotarev polynomial} $Z_{m,h} := \Phi_{m+1}^{-1}(1,\dots,1,h)$ ($h > 1$), connecting $T_{m+1}^{\mathrm{norm}}$ to $T_m^{\mathrm{norm}}$ (Fig.~\ref{fig:feasible}).
+\item \emph{Upper envelope}: Dual nonpositivity selects the \emph{innermost} gap ($j_0 = 1$). Deforming any boundary polynomial of degree $d < N$ into degree $N$ at fixed variance strictly increases both $u_3$ and $\phi$, leaving the degree-$N$ \emph{upper Zolotarev polynomial} $\widetilde{Z}_{N,h} := \Phi_N^{-1}(h,1,\dots,1)$ ($h > 1$) as the unique global maximizer of both $S_{\mathrm{FPT}}$ and $K_{\mathrm{FPT}}$ across $(v_N, v_1)$ (Fig.~\ref{fig:feasible}).
+\end{itemize}
+\end{enumerate}
+
+\section{Sharp Lower Bounds and Symmetry-Breaking Upper Bounds}
+
+Having compressed the $2N$-dimensional problem onto the one-parameter Zolotarev branches $Z_{m,h}$ and $\widetilde{Z}_{N,h}$, we determine the global extrema across all variances $v$.
+
+\subsection{General-\texorpdfstring{$N$}{N} Wampler--Barato Lower Bounds}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig3_bounds_vs_affinity.pdf}
+\caption{Exact sharp (a) skewness and (b) excess kurtosis bounds vs.\ cycle affinity $A$ for $N = 4$. Solid red and blue curves trace the exact global upper and lower bounds framing the achievable region (shaded); dashed gray curves trace uniform $n$-state rings ($n = 1, 2, 3$), and the dash-dotted black curve traces the uniform $N = 4$ ring beyond its stability thresholds $A_S^{(4)*} \approx 3.244$ and $A_K^{(4)*} \approx 3.767$ (black circles).}
+\label{fig:boundsA}
+\end{figure*}
+
+Along each lower Zolotarev branch $Z_{m,h}$ ($v \in [v_{m+1}, v_m)$), varying the outer gap height $h$ isolates the $h$-derivative polynomial $W(t) = -C_m t^2 \prod_{j=1}^{m-1}(1 + r_j t)$, yielding exact variational formulas for $u_3''(v)$ and $\phi''(v)$ (Appendix~\ref{sec:S4}). Since $r_m < r_j$ and $s\sum_{l=1}^{m-1} r_l < c - v$, both unstandardized cumulants are strictly concave in $v$ for $m \ge 2$: $T_3''(v) < -\frac{3(m-1)}{2} < 0$ and $T_4''(v) < -6(m-2)v \le 0$. Consequently, at any interior stationary point $v_0 \in (v_{m+1}, v_m)$, $\frac{v_0^{5/2}}{\sqrt{A}}S_{\mathrm{FPT}}''(v_0) = v_0 T_3''(v_0) - \frac{3T_3(v_0)}{4v_0} < 0$ and $\frac{v_0^3}{A}K_{\mathrm{FPT}}''(v_0) = v_0 T_4''(v_0) - \frac{2T_4(v_0)}{v_0} < 0$ (and direct inspection gives quasiconcavity for $m=1$). Thus neither $S_{\mathrm{FPT}}$ nor $K_{\mathrm{FPT}}$ can possess an interior local minimum on $[v_{m+1}, v_m]$; both attain their minima on the uniform endpoints $T_{m+1}^{\mathrm{norm}}$ and $T_m^{\mathrm{norm}}$.
+
+Piecing together all $m = 1,\dots,N-1$ yields the general-$N$ Wampler--Barato lower bounds for all $N \ge 2$ and $A > 0$:
+\begin{equation}
+\begin{aligned}
+S_{\mathrm{FPT}} &\ge \min_{1 \le n \le N} s\!\left(\frac{A}{n}\right), \\
+K_{\mathrm{FPT}} &\ge \min_{1 \le n \le N} k\!\left(\frac{A}{n}\right).
+\end{aligned}
+\label{eq:lower_bounds}
+\end{equation}
+Equality holds on a finite-rate ring if and only if $n = N$ minimizes the envelope, uniquely (up to overall time rescaling) at the uniform $N$-state ring. When $n^* < N$ minimizes Eq.~\eqref{eq:lower_bounds}, the bound remains sharp as an infimum in the fast-equilibration limit (Appendix~\ref{sec:S5}): making $N - n^*$ consecutive edges symmetrically fast ($M \to \infty$) collapses $N - n^* + 1$ states into a single equilibrated macro-state, while compensating the exit rates from the macro-state preserves affinity $A$ and drives the normalized discriminant $\widehat{R}(t) \to T_{n^*}^{\mathrm{norm}}(t)$ (for $n^* = 1$, taking $k_N^\pm = N e^{\pm A/2}$ on the single slow edge and $k_{1,\dots,N-1}^\pm = M \to \infty$).
+
+\subsection{Exact Symmetry-Breaking Upper Bounds and Phase Diagram}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig4_phase_diagram.pdf}
+\caption{(a)~Universal phase diagram in $(N, A)$ space showing exact thresholds $A_S^{(N)*}$ (blue circles) and $A_K^{(N)*}$ (red squares) separating the uniform-optimal regime, the skewness-broken intermediate regime, and the doubly broken regime, with continuum asymptotes $2\pi/\sqrt{3}$ and $2\pi/5^{1/4}$ (dashed). (b)~Continuous variance symmetry-breaking order parameter $\eta_S(A) := (v_S^* - v_N)/(v_1 - v_N)$ for $N = 2, 3, 4, 8$, taking off continuously at $A_S^{(N)*}$.}
+\label{fig:phase}
+\end{figure*}
+
+Conversely, the sharp upper bounds $S_{\max}^{(N)}(A)$ and $K_{\max}^{(N)}(A)$ are attained along the upper Zolotarev curve $\widetilde{Z}_{N,h}$ ($h \ge 1$, spanning $v \in [v_N, v_1)$). At the uniform $N$-state endpoint $h = 1$, writing $x := \cosh(A/(2N)) > 1$ and $\mu := \cos(\pi/N) \in [0, 1)$, exact variation of the innermost gap reveals when the uniform ring becomes locally unstable toward $\widetilde{Z}_{N,h}$ (Appendix~\ref{sec:S7}):
+\begin{equation}
+\begin{aligned}
+\left.\frac{dS_{\mathrm{FPT}}}{dv}\right|_{h=1} > 0 &\iff 2x^3 - 3x + \mu > 0, \\
+\left.\frac{dK_{\mathrm{FPT}}}{dv}\right|_{h=1} > 0 &\iff 2x^4 - \mu x^3 - 4x^2 \\
+&\qquad + 3\mu x + 1 - \mu^2 > 0.
+\end{aligned}
+\label{eq:bif_eqs}
+\end{equation}
+Each polynomial admits a unique root $x_S^{(N)}, x_K^{(N)} \in (1, \infty)$, defining the exact algebraic thresholds
+\begin{equation}
+\begin{aligned}
+A_S^{(N)*} &:= 2N\operatorname{arccosh}(x_S^{(N)}), \\
+A_K^{(N)*} &:= 2N\operatorname{arccosh}(x_K^{(N)}),
+\end{aligned}
+\label{eq:thresholds}
+\end{equation}
+which increase monotonically with $N$ toward finite continuum limits $A_S^{(\infty)*} = 2\pi/\sqrt{3} \approx 3.6276$ and $A_K^{(\infty)*} = 2\pi/5^{1/4} \approx 4.2018$ (Table~\ref{tab:thresholds} and Fig.~\ref{fig:phase}a). In the opposite limit $h \to \infty$ ($v \to c^-$), Maclaurin's inequality together with the vanishing of $du_3/dv$ and $d\phi/dv$ shows that $S_{\mathrm{FPT}}$ and $K_{\mathrm{FPT}}$ approach the one-stage curves $s(A)$ and $k(A)$ strictly from above with limiting slopes $-\frac{3\sqrt{A}(c^2-1)}{2c^{5/2}} < 0$ and $-\frac{12A(c^2-1)}{c^2} < 0$.
+
+\begin{table}[tbp]
+\caption{Exact symmetry-breaking thresholds $A_S^{(N)*}$ and $A_K^{(N)*}$ from Eqs.~\eqref{eq:bif_eqs}--\eqref{eq:thresholds} compared with the numerical crossover values in Table~1 of Wampler and Barato~\cite{WamplerBarato2022}.}
+\label{tab:thresholds}
+\begin{ruledtabular}
+\begin{tabular}{ccccc}
+$N$ & $A_S^{(N)*}$ & WB Table 1 ($S$) & $A_K^{(N)*}$ & WB Table 1 ($K$) \\
+\colrule
+$2$ & $2.63392$ & $2.84$ & $3.05714$ & $3.27$ \\
+$3$ & $3.03746$ & $3.15$ & $3.52807$ & $3.64$ \\
+$4$ & $3.24405$ & $3.32$ & $3.76694$ & $3.84$ \\
+$6$ & $3.43352$ & $3.47$ & $3.98353$ & $4.02$ \\
+$8$ & $3.51246$ & $3.54$ & $4.07283$ & $4.10$ \\
+$\infty$ & $3.62760$ & --- & $4.20182$ & --- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figE1_continuum_elliptic.pdf}
+\caption{Continuum elliptic upper bounds ($N \to \infty$, Theorem~S9). (a)~Skewness upper envelope $S_{\max}^{(N)}(A)$ for $N = 2, 4, 8, \infty$. (b)~Kurtosis upper envelope $K_{\max}^{(N)}(A)$. (c)~Exact quadratic onset above $A_S^{(\infty)*}$ and $A_K^{(\infty)*}$ matching Eq.~\eqref{eq:onset_exact}. (d)~Finite-size gap scaling at $A = 6$ consistent with $O(N^{-2})$ convergence.}
+\label{fig:continuum}
+\end{figure*}
+
+Global optimality below $A^{(N)*}$ and uniqueness above $A^{(N)*}$ follow for \emph{every} $N \ge 2$ and $A > 0$ because $S_{\mathrm{FPT}}(\widetilde{Z}_{N,h})$ and $K_{\mathrm{FPT}}(\widetilde{Z}_{N,h})$ are strictly quasiconcave in $v \in [v_N, v_1)$ (Figs.~\ref{fig:feasible} and \ref{fig:boundsA}). The core analytical mechanism is a degree-$4$ Pell--Zolotarev reduction (Appendix~\ref{sec:S7}): while $N = 2, 3$ admit explicit rational and cubic convexity proofs, for any $N \ge 3$ and $h > 1$ the polynomial $\widetilde{Z}_{N,h}(t)^2 - 1$ has $N-2$ double roots inside $[-1,1]$ and exactly \emph{four} simple band edges $0 > e_1 > e_2 > \rho_1 > e_3 > e_4$ (Fig.~\ref{fig:spectral}c). Writing $t_k := 1/|e_k|$, $r_1 = 1/|\rho_1|$, and power sums $P_p := \sum_{k=1}^4 t_k^p$, all explicit dependence on $N$ and the $N-2$ interior critical points cancels completely in the variance derivatives:
+\begin{equation}
+\begin{aligned}
+S_{\mathrm{FPT}}'(v) &= \frac{3\sqrt{A}\,s^2}{8v^{5/2}}\big(P_1^2 - 2P_2\big), \\
+K_{\mathrm{FPT}}'(v) &= \frac{As^3}{2v^3}\big(P_1^3 - 4P_3\big).
+\end{aligned}
+\label{eq:up_derivs}
+\end{equation}
+Using the autonomous band-edge flow $dt_k/dv = t_k / [2s(t_k - r_1)]$, the period integral across the gap $[e_3, e_2]$ combined with the gap involution $I(u) = t_2 t_3/u$ forces $r_1 < \sqrt{t_2 t_3}$, which via Jensen's inequality proves that every interior stationary point ($P_1^2 = 2P_2$ or $P_1^3 = 4P_3$) has strictly negative curvature ($S_{\mathrm{FPT}}''(v_0) < 0$ and $K_{\mathrm{FPT}}''(v_0) < 0$).
+
+This universal strict quasiconcavity yields the complete $(N, A)$ phase diagram (Figs.~\ref{fig:boundsA} and \ref{fig:phase}):
+\begin{itemize}
+\item For $0 < A \le A_S^{(N)*}$ (resp.\ $0 < A \le A_K^{(N)*}$), $S_{\max}^{(N)}(A) = s(A/N)$ (resp.\ $K_{\max}^{(N)}(A) = k(A/N)$), attained uniquely (up to overall time rescaling) by the uniform $N$-state ring.
+\item For $A > A_S^{(N)*}$ (resp.\ $A > A_K^{(N)*}$), the uniform ring is unstable and the global upper bound is attained at an interior symmetry-broken state on $\widetilde{Z}_{N,h}$ ($h > 1$) whose optimal variance $v^*$ and normalized Floquet discriminant $\widetilde{Z}_{N,h^*}$ are \emph{unique} (Fig.~\ref{fig:phase}b), strictly exceeding both $s(A/N)$ and the entire uniform-ring envelope $\max_{1 \le n \le N} s(A/n)$ (and analogously for $K_{\mathrm{FPT}}$).
+\end{itemize}
+Note that the crossover values reported in Table~1 of Ref.~\cite{WamplerBarato2022} closely track the \emph{minima} of $S_{\max}^{(N)}(A)$ and $K_{\max}^{(N)}(A)$ rather than the true $C^1$ symmetry-breaking bifurcations $A_S^{(N)*}, A_K^{(N)*}$ (Table~\ref{tab:thresholds} and Fig.~\ref{fig:boundsA}).
+
+\section{Continuum Elliptic Envelope, Topological Breaking, and Finite-Threshold Analysis}
+
+\subsection{Continuum \texorpdfstring{$N \to \infty$}{N -> infinity} Elliptic Envelope and Exact Asymptotics}
+
+By fast-edge state merging (Theorem~S5), $S_{\max}^{(N)}(A)$ and $K_{\max}^{(N)}(A)$ increase monotonically in $N$, so the continuum limits $S_{\max}^{(\infty)}(A) := \lim_{N \to \infty} S_{\max}^{(N)}(A)$ and $K_{\max}^{(\infty)}(A) := \lim_{N \to \infty} K_{\max}^{(N)}(A)$ exist for every $A > 0$ (Appendix~\ref{sec:S9}). Below the limiting thresholds $A_S^{(\infty)*} = 2\pi/\sqrt{3}$ and $A_K^{(\infty)*} = 2\pi/5^{1/4}$, they reduce to the constant plateaus $3\sqrt{2}$ and $30$. For $A \ge A^{(\infty)*}$, ruling out all four band-edge degeneracies of the normalized four-edge Pell--Zolotarev system together with exact analytic strict monotonicity of the affinity maps ($dA_S/dr < 0$, $dA_K/ds > 0$) establishes the exact $N \to \infty$ elliptic integral parametrizations (Theorem~S9): for skewness ($r \in (0,1)$, $w_1 = (r/(1+r))^2$, $w_2 = r^2$, $w_3 = 1$, $k^2 = (1-r)(1+r)^3/(1+2r)$, $\sin\phi_0 = 1/(1+r)$) and kurtosis ($s \in (\varphi^{-1}, 1)$, $\varphi^{-1} = (\sqrt{5}-1)/2$, $\Delta = (s^2+s-1)/s$, $a,b = \frac{1}{2}(s\pm\sqrt{\Delta})$, $w_1 = b$, $w_2 = b/a$, $w_3 = 1$, $k^2 = (a-b)/(a(1-b))$, $\sin\phi_0 = \sqrt{a}$),
+\begin{equation}
+\begin{aligned}
+A(w) &= 4\bigl[E(k)F(\phi_0, k) - K(k)E(\phi_0, k)\bigr] \\
+     &\quad + 4K(k)\sqrt{\frac{w_1 w_3}{w_2(w_3 - w_1)}}, \\
+S(r) &= \frac{\sqrt{A_S(r)}\,P_1}{\sqrt{v}}, \qquad K(s) = \frac{3}{4}A_K(s)\frac{P_1^2 + 2P_2}{v},
+\end{aligned}
+\label{eq:continuum_elliptic}
+\end{equation}
+with $\rho = w_1 + (w_3 - w_1)E(k)/K(k)$, $\lambda = \rho K(k)/\sqrt{w_1 w_2 w_3(w_3 - w_1)}$, $x_i = (\lambda w_i)^{-1}$, and $v = \frac{1}{2}(P_1 - 2/(\lambda\rho))$ (Fig.~\ref{fig:continuum}). At $A = 6$, this yields $S_{\max}^{(\infty)}(6) = 4.9370118681$ and $K_{\max}^{(\infty)}(6) = 36.7774813102$. Exact power-series arithmetic over $\mathbb{Q}$ and $\mathbb{Q}(\sqrt{5})$, combined with the exact band-edge involutions $r \mapsto 1/r$ and $t \mapsto -t$, proves $C^1$/non-$C^2$ quadratic onset with exact curvatures (Theorem~S10)
+\begin{equation}
+\begin{aligned}
+c_S^{(\infty)} &= \frac{81\sqrt{2}}{32\pi^2} \approx 0.36270229, \\
+c_K^{(\infty)} &= \frac{30(3\sqrt{5}-5)}{\pi^2} \approx 5.19231733,
+\end{aligned}
+\label{eq:onset_exact}
+\end{equation}
+and complementary-modulus asymptotics establish exponential excesses over the two-state upper bounds ($A \ge A^{(2)*}$): $S - S_{\max}^{(2)} = 18\sqrt{A}(A-1)e^{-2A} + O(A^{3/2}e^{-5A/2})$ and $K - K_{\max}^{(2)} = 96A(3A-3-2\ln 2)e^{-2A} + O(A^2 e^{-5A/2})$ (with 100-digit audits indicating $e^{-5A/2}$ cancellation). Numerically, finite-$N$ bounds approach the continuum curve as $O(N^{-2})$ (Fig.~\ref{fig:continuum}d; see Appendix~\ref{sec:S9}).
+
+\subsection{Branched and Multicyclic Breaking Mechanisms}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figE2_multicyclic_breaking.pdf}
+\caption{(a)~The $(S_{\mathrm{FPT}}, K_{\mathrm{FPT}})$ plane comparing the outer unicyclic bounding region $S_{\mathrm{FPT}} \ge S_{\mathrm{uni}}^{\min},\, K_{\mathrm{FPT}} \ge \max(K_{\mathrm{uni}}^{\min}, S_{\mathrm{FPT}}^2)$ (shaded, Appendix~\ref{sec:S10}) against branched trap blowup (II-A), certified equal-affinity $\Theta$ witnesses including the exact integer $e^A = 7$ star (II-B), and multi-affinity $\Theta$ witnesses (II-C). (b)~Two-channel lower envelopes showing sign reversal at $A^{(K=0)} = 15.99$ and $A^{(S=0)} = 21.80$ and asymptotic negative linear slopes.}
+\label{fig:multicyclic}
+\end{figure*}
+
+Leaving the pure unicyclic ring class breaks the sharp bounds via three distinct spectral mechanisms (Appendix~\ref{sec:S10}, Fig.~\ref{fig:multicyclic}):
+\begin{enumerate}
+\item \emph{Branched reversible trap blowup (Betti number~$1$).} Attaching a dangling trap state ($k_{\mathrm{in}} = \rho\gamma$, $k_{\mathrm{out}} = \gamma$) to one state of a uniform $N_{\mathrm{ring}}$-cycle introduces a localized pole $t = -\gamma$ in the rational Floquet relation. By Schur-complement reduction with effective ratio $r = \rho/N_{\mathrm{ring}}$, bare mean entropy production rate $f_1 = \frac{2A}{N_{\mathrm{ring}}}\sinh\frac{A}{2N_{\mathrm{ring}}}$, and rescaled FPT cumulants $g_k := c_1^k \lim_{S_{\mathrm{th}}\to\infty}\kappa_k(\tau_{\mathrm{med}}(S_{\mathrm{th}}))/S_{\mathrm{th}}$, $\lim_{\gamma\to 0^+} \gamma g_2 = 2rf_1/(1+r)^2$, $\gamma^2 g_3 \to 6rf_1^2/(1+r)^3$, and $\gamma^3 g_4 \to 24rf_1^3/(1+r)^4$, so $\sqrt{\gamma}\,S_{\mathrm{FPT}} \to \frac{3}{\sqrt{2}}\sqrt{f_1/r}$ and $\gamma\,K_{\mathrm{FPT}} \to 6f_1/r$ (Theorem~S11).
+\item \emph{Equal-affinity parallel pathways.} Although Wampler and Barato~\cite{WamplerBarato2022} showed that multicyclic networks with distinct cycle affinities violate the unicyclic floors, equal cycle affinities do not restore them. An equal-affinity four-state $\Theta$ graph preserves Hermiticity of $H_\theta$ yet acquires an unremovable simple pole in its rational Floquet discriminant. For instance, the exact integer-rate network ($e^A = 7$) with edge rates $(0\leftrightarrow 1):(64,1)$, $(1\leftrightarrow 2):(1,32)$, $(0\leftrightarrow 3):(128,128)$, $(3\leftrightarrow 2):(128,64)$, $(2\leftrightarrow 0):(56,16)$ has exact rational cycle-time cumulants yielding $S_{\mathrm{FPT}} = 3.796356 < S_{\mathrm{uni}}^{\min} = 3.909729$ and $K_{\mathrm{FPT}} = 23.305478 < K_{\mathrm{uni}}^{\min} = 25.091337$ (Theorem~S12). Well-conditioned 80-digit certified $\Theta$ witnesses confirm strict violations at $A = 2, 4, 6$.
+\item \emph{Multi-affinity two-channel mixing.} Coupling a near-equilibrium diffusive channel ($A_1 \to 0^+$) to a rare high-affinity channel ($A_2 = a$) is realized via adiabatic elimination on four-state $\Theta$ graphs. Above $a_S^{\mathrm{break}} = 2.072179$ and $a_K^{\mathrm{break}} = 2.386864$, the mixing envelope drops below the pure single-channel curves, reverses sign at $A^{(K=0)} = 15.990451$ and $A^{(S=0)} = 21.797959$, and diverges linearly with global asymptotic slopes $-2/(3\sqrt{6}) \approx -0.272166$ and $-10 + 2\sqrt{15} \approx -2.254033$ (Theorem~S13).
+\end{enumerate}
+
+\subsection{Conditional Finite-Threshold Cancellation and Synthetic Motor Benchmarks}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figE3_finite_threshold_inference.pdf}
+\caption{(a)~Uniform 3-ring ($A = 4$): exact piecewise-continuous sawtooth of raw $\hat{S}(S_{\mathrm{th}})$ dipping into the false-positive zone below $S_{\mathrm{uni}}^{\min}$, versus zero-bias $S_{\mathrm{diff}}$. (b)~Synthetic Gillespie benchmarks ($N_{\mathrm{traj}} = 20{,}000$, 95\% bootstrap CI) against exact finite-threshold population theory (equal to $S_\infty$ for single-edge F1-ATPase; inset zooms on Kinesin-1 at $(36, 72)$ separating $S_{\mathrm{pop}} = 3.20$ from $S_\infty = 3.43$). (c)~Exact lifted-chain multicyclic residual bias for Kinesin-1 with $\Delta S = 36 = \mathrm{lcm}(4, 18)$ through $S_1 = 144$.}
+\label{fig:finite}
+\end{figure*}
+
+At finite entropy threshold $S_{\mathrm{th}}$, raw skewness and kurtosis suffer $O(A/S_{\mathrm{th}})$ boundary bias that can trigger false rejections of unicyclic topology (e.g., a uniform 3-ring at $A = 4, S_{\mathrm{th}} = 15$ gives $S_{\mathrm{fin}} = 3.89621 < S_{\mathrm{uni}}^{\min}$; Fig.~\ref{fig:finite}a). On a unicyclic ring with $A > 0$, whenever $S_1$ exceeds the backward-crossing barrier $S_{\mathrm{back}}(\pi_{\mathrm{init}}) := \max_{i:\pi_{\mathrm{init}}(i)>0}\max_{m\le i}\Delta S(i\to m) \ge 0$ and $S_2 = S_1 + mA$ ($m \in \mathbb{N}$), the population differential cumulants satisfy $\Delta K_j = K_j(S_2) - K_j(S_1) = m\kappa_j^{\mathrm{cyc}}$ identically for all $j \ge 1$ and any $\pi_{\mathrm{init}}$ (Theorem~S15). The same exact cancellation holds on any finite-state ergodic CTMC for single-edge counting observables carrying positive steady-state net current $J_{u\to v} > 0$ (excluding cut-edges; Corollary~S1). Applying Theorem~S15 requires knowing $A$ so that $\Delta S/A \in \mathbb{N}$; for mismatched $\Delta S$, even a pure unicyclic ring can dip below both asymptotic floors (Appendix~\ref{sec:S12}).
+
+Synthetic Gillespie simulations ($N_{\mathrm{traj}} = 20{,}000$) match the exact cancellation on a 3-state F1-ATPase model and its branched ADP-inhibited trap variant when counting the marked 120$^\circ$ step (Appendix~\ref{sec:S12}, Fig.~\ref{fig:finite}b). By contrast, on a synthetic 4-state 2-cycle Kinesin-1 model ($A_1 = 4, A_2 = 18, M = 20, \varepsilon = 0.015$) measuring microscopic medium entropy, exact lifted Markov-chain moments reveal non-monotonic residual bias at moderate thresholds even for $\Delta S = 36 = \mathrm{lcm}(4, 18)$ (Fig.~\ref{fig:finite}c), decaying toward zero only for $S_1 \gg \Delta S$ (Appendix~\ref{sec:S12}). At $(25, 65)$, the exact population values are $S_{\mathrm{pop}} = 3.554052$ ($S_\infty = 3.427642$) and $K_{\mathrm{pop}} = 15.246364$ ($K_\infty = 18.273303$), giving comparable one-sided Wald 95\%-power sample sizes $N_{95}(S) \approx 1.10\times 10^5$ and $N_{95}(K) \approx 1.03\times 10^5$ against the asymptotic unicyclic floors for this fixed model (not a composite test over unknown-affinity unicyclic nulls). Hence skewness offers no universal sample-size advantage over kurtosis for multicyclic medium-entropy inference.
+
+\section{Discussion}
+
+Physically, the transition across $A_S^{(N)*}$ and $A_K^{(N)*}$ reflects a competition between driving bias and step regularity. At small affinities, splitting the driving force evenly across $N$ equal steps maximizes higher-order FPT skewness and kurtosis relative to variance. At stronger driving, however, a uniform $N$-state cycle approaches a unidirectional Erlang clock with relative variance $1/N$ (scaled limits $2\sqrt{A/N}$ and $6A/N$), whose narrowed waiting-time distribution suppresses standardized third and fourth cumulants. By opening the innermost spectral gap $\widetilde{Z}_{N,h}$---physically separating a slow rate-limiting bottleneck from fast transitions---the network inflates its scaled variance toward $v_1 = \coth(A/2) \to 1$ at strong driving while sustaining $S_{\mathrm{FPT}}$ and $K_{\mathrm{FPT}}$ strictly above both the uniform $N$-ring and the single-stage limits $2\sqrt{A}$ and $6A$.
+
+All core theorems and extensions have been verified against arbitrary-precision numerics, symbolic algebra, randomized Markov rings, Jacobi--Doob realizations, and lifted-chain moment calculations. In addition, 58 supporting algebraic, spectral, and discrete-structure lemmas have been machine-checked in Lean~4; analytic limit interchanges, ODE theory, and Markov stopping-time proofs remain paper-level (Appendices~\ref{sec:S8} and \ref{sec:S12}). Petkov~\cite{Petkov2026} resolved the $N=3$ skewness lower bound, and a concurrent formalization~\cite{Bian2026} addressed finite-$N$ unicyclic bounds and continuum thresholds via implicit equations for $N \ge 5$. Against that background, the present work supplies the explicit $N \to \infty$ elliptic envelope and exact onset and large-$A$ asymptotics, the exact integer equal-affinity $\Theta$ floor-violation witness and two-channel divergence slopes, and the conditional finite-threshold cancellation theory with its multicyclic residual-bias diagnosis. Practically, applying Eqs.~\eqref{eq:lower_bounds}--\eqref{eq:thresholds} to experimental trajectories requires accounting for observable type (single-edge step counting vs.\ microscopic medium entropy), cycle affinity matching, and finite-threshold bias.
+
+\begin{acknowledgments}
+\emph{AI assistance disclosure.} The author selected and formulated the research topic; most proofs were developed with assistance from Gemini~4~Neon, GPT-6.2, and GPT-6.3. The author reviewed the final version and takes responsibility for its content.
+\end{acknowledgments}
+
+\begin{thebibliography}{10}
+
+\bibitem{Barato2015}
+A.~C. Barato and U.~Seifert,
+Thermodynamic uncertainty relation for biomolecular processes,
+Phys. Rev. Lett. \textbf{114}, 158101 (2015).
+
+\bibitem{Gingrich2016}
+T.~R. Gingrich, J.~M. Horowitz, N.~Perunov, and J.~L. England,
+Dissipation bounds all steady-state current fluctuations,
+Phys. Rev. Lett. \textbf{116}, 120601 (2016).
+
+\bibitem{Gingrich2017}
+T.~R. Gingrich and J.~M. Horowitz,
+Fundamental bounds on first passage time fluctuations for currents,
+Phys. Rev. Lett. \textbf{119}, 170601 (2017).
+
+\bibitem{Garrahan2017}
+J.~P. Garrahan,
+Simple bounds on fluctuations and uncertainty relations for first-passage times of counting observables,
+Phys. Rev. E \textbf{95}, 032134 (2017).
+
+\bibitem{WamplerBarato2022}
+T.~Wampler and A.~C. Barato,
+Skewness and kurtosis in stochastic thermodynamics,
+J. Phys. A: Math. Theor. \textbf{55}, 014002 (2022); arXiv:2110.14540.
+
+\bibitem{vanMoerbeke1976}
+P.~van~Moerbeke,
+The spectrum of Jacobi matrices,
+Invent. Math. \textbf{37}, 45 (1976).
+
+\bibitem{Teschl2000}
+G.~Teschl,
+\textit{Jacobi Operators and Completely Integrable Nonlinear Lattices}
+(American Mathematical Society, Providence, 2000), Chaps.~7--9.
+
+\bibitem{Simon2011}
+B.~Simon,
+\textit{Szeg\H{o}'s Theorem and Its Descendants: Spectral Theory for $L^2$ Perturbations of Orthogonal Polynomials}
+(Princeton University Press, Princeton, 2011), Chap.~5 (Secs.~5.4 and 5.13, Theorem~5.13.8).
+
+\bibitem{Petkov2026}
+S.~Petkov,
+A sharp lower bound for entropy first-passage skewness in a three-state Markov ring,
+hexagon:2611.00566v1 (2026).
+
+\bibitem{Bian2026}
+Bian (with Codex),
+\href{https://github.com/YoAkaruTurtle/markov-ring-entropy}{\texttt{markov-ring-entropy}},
+Zenodo record 25431496 (2026).
+
+\end{thebibliography}
+
+\clearpage
+\onecolumngrid
+\appendix
+\counterwithout*{equation}{section}
+\setcounter{secnumdepth}{2}
+\setcounter{section}{0}
+\setcounter{equation}{0}
+\setcounter{table}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHsection}{app.\arabic{section}}
+\renewcommand{\theHequation}{app.S\arabic{equation}}
+\renewcommand{\theHtable}{app.\arabic{table}}
+
+\begin{center}
+{\large\textbf{Appendix: Complete Proofs, Synthetic Benchmarks, and Verification}}
+\end{center}
+\vspace{0.6em}
+
+This Appendix provides complete, self-contained proofs, synthetic benchmarks, and verification summaries supporting the main text, organized as follows:
+\begin{itemize}
+\item \textbf{Sec.~S1 (Spectral Mapping \& Medium-Entropy Equivalence)}: $O(1)$ cumulant equivalence between medium-entropy and net-winding FPTs via the strong Markov property, Hermitian similarity tilt, and exact cumulants $T_1$--$T_4$ (\textbf{Theorem~S1}).
+\item \textbf{Sec.~S2 (Global Spectral Parametrization)}: Global diffeomorphism $\Phi_d$ onto critical-value coordinates, uniqueness of the uniform Chebyshev point, degree-dropping boundary limits (\textbf{Lemma~S2.1}), and partition of the variance range (\textbf{Theorem~S2}).
+\item \textbf{Sec.~S3 (Fixed-Variance Zolotarev Reduction)}: Vandermonde--KKT theorem, Implicit Function Theorem feasibility, and fixed-variance deformation to degree~$N$ isolating $Z_{m,h}$ and $\widetilde{Z}_{N,h}$ (\textbf{Theorem~S3}).
+\item \textbf{Sec.~S4--S5 (Lower Bounds)}: Variational identities and strict concavity along $Z_{m,h}$ (\textbf{Theorem~S4}), proving the general-$N$ Wampler--Barato lower bounds and fast-equilibration sharpness constructions for $2 \le n^* < N$ and $n^* = 1$ (\textbf{Theorem~S5}).
+\item \textbf{Sec.~S6 (Markov Realizability)}: Exact reconstruction of strictly positive-rate Markov rings from arbitrary $\mathcal{P}_N(A)$ polynomials via periodic Jacobi inverse spectral theory and Doob $h$-transforms (\textbf{Theorem~S6}).
+\item \textbf{Sec.~S7 (Upper Bounds \& Phase Diagram)}: Closed-form solutions for $N=2, 3$ (\textbf{Theorem~S7}), general-$N$ thresholds, and four-band-edge Pell--Zolotarev quasiconcavity (\textbf{Theorem~S8}).
+\item \textbf{Sec.~S8 (Verification Summary)}: Summary of 9 independent symbolic/numerical checks (\textbf{Table~S1}) and explicit counterexample rings (\textbf{Table~S2}).
+\item \textbf{Sec.~S9 (Continuum $N \to \infty$ Elliptic Envelope)}: Explicit elliptic-integral parametrization, quadratic onset with analytic involution closure, exponential large-$A$ excess, and monotonicity (\textbf{Theorems~S9--S10}).
+\item \textbf{Sec.~S10 (Branched and Multicyclic Breaking)}: Reversible trap blowup (Betti number~$1$), equal-affinity $\Theta$ graph with exact small-integer witness ($e^A = 7$), and multi-affinity two-channel mixing (\textbf{Theorems~S11--S13}).
+\item \textbf{Sec.~S11 (Conditional Finite-Threshold Cancellation)}: Exact lifted-chain representation, backward-crossing barrier, zero-bias population cumulant cancellation, and single-edge corollary (\textbf{Theorems~S14--S15}, \textbf{Corollary~S1}).
+\item \textbf{Sec.~S12 (Synthetic Benchmarks and Extended Verification)}: Synthetic F1-ATPase and Kinesin-1 benchmarks, exact lifted-chain multicyclic residual bias, and extension checks E1--E9 (\textbf{Table~S3}).
+\end{itemize}
+
+% ==============================================================================
+\section{Medium-Entropy Equivalence, Hermitian Tilt, and Exact Cumulants}
+\label{sec:S1}
+% ==============================================================================
+
+Consider an ergodic continuous-time Markov jump process $X_t \in \{1,\dots,N\}$ ($N \ge 2$) on a ring with forward transition rates $k_i^+ > 0$ ($i \to i+1 \pmod N$), backward rates $k_i^- > 0$ ($i+1 \to i \pmod N$), cycle products $\Gamma_\pm = \prod_{i=1}^N k_i^\pm$, and cycle affinity
+\begin{equation}
+A = \ln\frac{\Gamma_+}{\Gamma_-} > 0.
+\end{equation}
+Let $L(z)$ be the $z$-tilted generator counting net forward cycles ($e^z$ multiplying $k_N^+$ on $N \to 1$ and $e^{-z}$ multiplying $k_N^-$ on $1 \to N$, with $L(z)_{j,i}$ denoting the rate $i \to j$; for $N = 2$, edges $1$ and $2$ represent two distinguishable parallel transition channels between states $1$ and $2$, so $L(z)_{2,1} = k_1^+ + k_2^- e^{-z}$, $L(z)_{1,2} = k_1^- + k_2^+ e^z$, and $(H_\theta)_{1,2} = a_1 + a_2 e^{i\theta}$ below), and let $\lambda(z)$ be its Perron--Frobenius eigenvalue (with $\lambda(0) = 0$ and $\lambda'(0) > 0$, computed explicitly in Theorem~S1).
+
+Let $n_{\mathrm{cyc}}(t) \in \mathbb{Z}$ count net $N \to 1$ crossings up to time $t$, and define the cycle-potential $\phi(i) := \sum_{r=1}^{i-1} \ln(k_r^+/k_r^-)$ ($1 \le i \le N$, $|\phi(i) - \phi(j)| \le \Phi_{\max} < \infty$). The jump-wise medium entropy production satisfies $\Delta S_{\mathrm{med}}(t) = A\, n_{\mathrm{cyc}}(t) + \phi(X_t) - \phi(X_0)$ identically. Starting from $X_0 = 1$:
+\begin{itemize}
+\item For the integer net-winding first-passage time (FPT) $\tau_n^{\mathrm{cyc}} := \inf\{t \ge 0 : n_{\mathrm{cyc}}(t) = n\}$ ($n \in \mathbb{N}$), every first arrival to integer winding $k$ occurs strictly at state $1$. By the strong Markov property, the increments $\tau_k^{\mathrm{cyc}} - \tau_{k-1}^{\mathrm{cyc}}$ are i.i.d., so $\mathbb{E}[e^{q\tau_n^{\mathrm{cyc}}}] = (\mathbb{E}[e^{q\tau_1^{\mathrm{cyc}}}])^n$. To justify both finite moments of all orders and the two-sided inverse branch around $q = 0$, lift the process to $\mathbb{Z} \times \{1,\dots,N\}$ killed upon hitting $n_{\mathrm{cyc}} = 1$ and conjugate by $w(n,i) := e^{(A/2)n} d_i$ (with $d_i$ from Theorem~S1(2)). This produces the half-line compression $\mathcal{H}_{\le 0}$ of the self-adjoint periodic operator $\bigoplus_\theta H_\theta \le e_1 I$, where $e_1 = \lambda(-A/2) < 0$ is the rightmost band edge. Since $A > 0$ implies $w \in \ell^2(\mathbb{Z}_{\le 0} \times \{1,\dots,N\})$, the survival probability satisfies $\mathbb{P}_1(\tau_1^{\mathrm{cyc}} > t) = \langle w, e^{t\mathcal{H}_{\le 0}} e_{(0,1)} \rangle \le \|w\|_2 e^{e_1 t}$. Therefore $\mathbb{E}[e^{q\tau_1^{\mathrm{cyc}}}]$ is analytic on $\operatorname{Re}(q) < |e_1|$ (all moments finite), coincides with $e^{-\lambda^{-1}(-q)}$ on $q \le 0$ (where $z \ge 0$ keeps the exponential martingale $e^{z n_{\mathrm{cyc}}(t) - \lambda(z)t}\psi_z(X_t)$ uniformly bounded on $[0,\tau_1^{\mathrm{cyc}}]$ for optional stopping~\cite{Gingrich2017}), and thus yields $\Lambda_{\mathrm{FPT}}(q) := \lim_{n \to \infty}\frac{1}{n}\ln\mathbb{E}[e^{q\tau_n^{\mathrm{cyc}}}] = \ln\mathbb{E}[e^{q\tau_1^{\mathrm{cyc}}}] = -\lambda^{-1}(-q)$ on a two-sided neighborhood of $q = 0$ by analytic continuation.
+\item For the true medium-entropy threshold hitting time $\tau_{\mathrm{med}}(S_{\mathrm{th}}) := \inf\{t \ge 0 : \Delta S_{\mathrm{med}}(t) \ge S_{\mathrm{th}}\}$ ($S_{\mathrm{th}} \to \infty$), set $m_0 := \lceil \Phi_{\max}/A \rceil + 1$ and $n_0 := \lfloor S_{\mathrm{th}}/A \rfloor - m_0$. Because $|\Delta S_{\mathrm{med}}(t) - A n_{\mathrm{cyc}}(t)| \le \Phi_{\max} < m_0 A$, we have $\Delta S_{\mathrm{med}}(t) < S_{\mathrm{th}}$ for $t \le \tau_{n_0}^{\mathrm{cyc}}$ and $\tau_{\mathrm{med}}(S_{\mathrm{th}}) \le \tau_{\lfloor S_{\mathrm{th}}/A \rfloor + m_0}^{\mathrm{cyc}}$, so $\tau_{\mathrm{med}}(S_{\mathrm{th}}) = \tau_{n_0}^{\mathrm{cyc}} + R_{\mathrm{rem}}$. By the strong Markov property at $\tau_{n_0}^{\mathrm{cyc}}$ (where $X_{\tau_{n_0}^{\mathrm{cyc}}} = 1$), $R_{\mathrm{rem}}$ is independent of $\tau_{n_0}^{\mathrm{cyc}}$ and stochastically dominated by the fixed-horizon hitting time from state $1$ to $n_{\mathrm{cyc}} = 2m_0$, which has finite moments of all orders uniformly in $S_{\mathrm{th}}$. Consequently, $\kappa_k(\tau_{\mathrm{med}}(S_{\mathrm{th}}) \mid X_0 = 1) = \frac{S_{\mathrm{th}}}{A}\kappa_k(\tau_1^{\mathrm{cyc}}) + O(1)$ for every $k \ge 1$. For any random initial state $X_0$ (including the nonequilibrium steady state $\pi$), conditioning on $X_0$ adds a single initial passage to $(n_{\mathrm{cyc}}=1, X=1)$ with uniformly finite moments of all orders; by the law of total cumulants (Brillinger's formula), because the leading conditional cumulants $\frac{S_{\mathrm{th}}}{A}\kappa_r(\tau_1^{\mathrm{cyc}})$ do not depend on $X_0$, they drop out of all mixture cumulants of order $\ge 2$, leaving an $O(1)$ shift and preserving $S_{\mathrm{FPT}}$ and $K_{\mathrm{FPT}}$.
+\end{itemize}
+Rescaling time by $\bar{\tau} := \lim_{n\to\infty} \mathbb{E}[\tau_n^{\mathrm{cyc}}]/n = 1/\lambda'(0)$ defines $g(u) := \Lambda_{\mathrm{FPT}}(u/\bar{\tau})$ and $T_k := g^{(k)}(0)$ ($T_1 = 1$), with threshold-scaled skewness and excess kurtosis
+\begin{equation}
+S_{\mathrm{FPT}} := \lim_{S_{\mathrm{th}} \to \infty} \sqrt{S_{\mathrm{th}}}\,\frac{\kappa_3(\tau_{\mathrm{med}}(S_{\mathrm{th}}))}{\kappa_2(\tau_{\mathrm{med}}(S_{\mathrm{th}}))^{3/2}} = \sqrt{A}\,\frac{T_3}{T_2^{3/2}}, \qquad K_{\mathrm{FPT}} := \lim_{S_{\mathrm{th}} \to \infty} S_{\mathrm{th}}\,\frac{\kappa_4(\tau_{\mathrm{med}}(S_{\mathrm{th}}))}{\kappa_2(\tau_{\mathrm{med}}(S_{\mathrm{th}}))^2} = A\,\frac{T_4}{T_2^2}.
+\end{equation}
+
+\begin{theorem}[Hermitian Tilt, Class $\mathcal{P}_N(A)$, and Exact Cumulants]
+Let $\det(tI - L(0)) = t^N + c_{N-1}t^{N-1} + \dots + c_1 t$ and define the normalized Floquet discriminant
+\begin{equation}
+R(t) := \frac{\det(tI - L(0)) + \Gamma_+ + \Gamma_-}{2\sqrt{\Gamma_+ \Gamma_-}}.
+\end{equation}
+Then:
+\begin{enumerate}
+\item $\det(tI - L(z)) - \det(tI - L(0)) = -\Gamma_+(e^z - 1) - \Gamma_-(e^{-z} - 1)$, so $t$ is an eigenvalue of $L(z)$ if and only if $R(t) = \cosh(z + A/2)$.
+\item Let $D = \operatorname{diag}(d_1,\dots,d_N)$ with $d_1 = 1$ and $d_{i+1} = d_i\sqrt{k_i^+/k_i^-}$. For every $\theta \in \mathbb{R}$, $H_\theta := D^{-1}L(-A/2 + i\theta)D$ is Hermitian and strictly negative definite: for any $w \in \mathbb{C}^N \setminus \{0\}$,
+\begin{equation}
+-w^* H_\theta w = \sum_{i=1}^{N-1}\left|\sqrt{k_i^+}\, w_i - \sqrt{k_i^-}\, w_{i+1}\right|^2 + \left|\sqrt{k_N^+}\, w_N - \sqrt{k_N^-}\, e^{-i\theta} w_1\right|^2 > 0.
+\end{equation}
+Consequently, $R$ belongs to the Chebyshev band-polynomial class $\mathcal{P}_N(A)$: $\deg R = N$, $R(0) = \cosh(A/2) > 1$, $\alpha := R'(0) = c_1 / (2\sqrt{\Gamma_+\Gamma_-}) > 0$, and $R$ has $N-1$ simple separated critical points $0 > \rho_1 > \dots > \rho_{N-1}$ satisfying $(-1)^j R(\rho_j) \ge 1$.
+\item Let $s := \sinh(A/2)$, $c := \coth(A/2)$, and $\widehat{R}(t) := R(t/\alpha)$ (with $\widehat{\rho}_j = \alpha\rho_j$ and $r_j := 1/|\widehat{\rho}_j| > 0$). Expanding $\widehat{R}(-su) = \cosh(A/2) - s(u - u_2 u^2 + u_3 u^3 - u_4 u^4 + O(u^5))$ with $u_k = \frac{s^{k-1}}{k}\, e_{k-1}(r_1,\dots,r_{N-1})$, the SCGF $g(u) = \frac{A}{2} - \operatorname{arccosh}(\widehat{R}(-su))$ gives $T_1 = 1$, $T_2 = v := c - 2u_2 > 0$, $T_3 = 3cv - 1 + 6u_3$, and $T_4 = 3cv^2 + (12c^2 - 6)v - 3c + 24(cu_3 - u_4)$. In the normalized gauge, a uniform $n$-state ring satisfies $R_n(t) = T_n(\cosh(A/2n) + \beta_n t)$ with $\beta_n = \frac{\sinh(A/2n)}{n\sinh(A/2)}$, yielding $v_n := \frac{1}{n}\coth\frac{A}{2n}$, $S_{\mathrm{FPT}}(R_n) = s(A/n)$, and $K_{\mathrm{FPT}}(R_n) = k(A/n)$, where $s(a) := \sqrt{a}(3c_a^2 - 1)/c_a^{3/2}$, $k(a) := a(15c_a - 9/c_a)$, and $c_a := \coth(a/2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $\det(tI - L(z))$ along the cycle shows that (for $N \ge 3$) only the two $N$-cycles depend on $z$, contributing $(-1)^N(-1)^{N-1} = -1$ times $\Gamma_+ e^z$ and $\Gamma_- e^{-z}$ (and for $N = 2$ the cross term $k_2^- e^{-z} k_2^+ e^z$ cancels identically), giving (1). Computing $D^{-1}L(-A/2 + i\theta)D$ entrywise with $d_N = e^{A/2}\sqrt{k_N^-/k_N^+}$ produces the Hermitian sum-of-squares form in (2). If $-w^* H_\theta w = 0$, multiplying all $N$ resulting equalities yields $\sqrt{\Gamma_+}\prod_i w_i = \sqrt{\Gamma_-}e^{-i\theta}\prod_i w_i$, forcing $w = 0$ since $e^{A/2} > 1 \neq e^{-i\theta}$. Thus every root of $R(t) = \cos\theta$ ($\theta \in [0,\pi]$) is real and strictly negative. Moreover, $R(t) = 0$ has $N$ distinct roots and $(-1)^j R(\rho_j) \ge 1$: any multiple root of $R(t)=0$ or critical point with $|R(\rho_j)| < 1$ would produce nonreal roots of $R(t) = \cos\theta$ for $\cos\theta$ near $0$ or slightly past $R(\rho_j)$, contradicting Hermiticity of $H_\theta$; Rolle's theorem separates $N-1$ simple critical points between the $N$ roots of $R(t)=0$ starting with $R'(0) > 0 \implies R(\rho_1) \le -1$. For (3), $\bar{\tau} = \alpha/s$ and solving $\lambda(z) = -q$ at $q = su/\alpha$ gives $g(u) = \frac{A}{2} - \operatorname{arccosh}(\widehat{R}(-su))$. Integrating $\widehat{R}'(t) = \prod_j (1 + r_j t)$ produces $u_k$ via $e_{k-1}(\mathbf{r})$, and expanding $g'(u) = x'(u)/\sqrt{1 - 2cx(u) + x(u)^2}$ ($x(u) = u - u_2 u^2 + u_3 u^3 - u_4 u^4 + O(u^5)$) gives $T_1,\dots,T_4$. Positivity $v > 0$ follows from Theorem~S2 below.
+\end{proof}
+
+% ==============================================================================
+\section{Global Parametrization and Partition of Variance Range}
+\label{sec:S2}
+% ==============================================================================
+
+Henceforth in Secs.~S2--S8 we work in the normalized gauge $R'(0) = 1$ and drop hats on $R, \rho_j$ unless comparing explicitly with unnormalized discriminants.
+
+\begin{lemma}[Global Extremum Parametrization]
+For $d \ge 2$ and $A > 0$, let $\mathcal{P}_d^{\mathrm{norm}}(A)$ be the set of degree-$d$ polynomials $R \in \mathcal{P}_d(A)$ normalized to $R'(0) = 1$, parameterized by $(a_2,\dots,a_d)$ in $R(t) = \cosh(A/2) + t + \sum_{k=2}^d a_k t^k$, and define $\Phi_d(a_2,\dots,a_d) := (g_1,\dots,g_{d-1})$ with $g_j := (-1)^j R(\rho_j) \ge 1$. Then $\Phi_d : \mathcal{P}_d^{\mathrm{norm}}(A) \to [1,\infty)^{d-1}$ is a global diffeomorphism (smooth on $(1,\infty)^{d-1}$ and extending homeomorphically to $[1,\infty)^{d-1}$ with invertible Jacobian throughout), and for every $j \in \{1,\dots,d-1\}$,
+\begin{equation}
+W_j(t) := \frac{\partial R}{\partial g_j}(t) = -C_j t^2 \prod_{l \neq j}(1 + r_l t), \qquad C_j := -\frac{\partial a_2}{\partial g_j} = \frac{1}{|\rho_j|^2}\prod_{l \neq j}\frac{|\rho_l|}{|\rho_j - \rho_l|} > 0, \qquad \frac{\partial v}{\partial g_j} = 2s C_j > 0.
+\end{equation}
+Thus the lower and upper Zolotarev polynomials, $Z_{m,h} := \Phi_{m+1}^{-1}(1,\dots,1,h)$ and $\widetilde{Z}_{m+1,h} := \Phi_{m+1}^{-1}(h,1,\dots,1)$, exist uniquely and smoothly for all $m \ge 1$ and $h \ge 1$. For any fixed $\mathbf{g}' = (g_1,\dots,g_{d-2}) \in [1,\infty)^{d-2}$ (empty for $d=2$), as $g_{d-1} = h \to \infty$, we have $\Phi_d^{-1}(\mathbf{g}',h) \to \Phi_{d-1}^{-1}(\mathbf{g}')$ uniformly on compact sets ($\Phi_1^{-1}(\varnothing) := T_1^{\mathrm{norm}}(t) = \cosh(A/2) + t$); in particular $Z_{m,h} \to T_m^{\mathrm{norm}}$ as $h \to \infty$.
+\end{lemma}
+
+\begin{proof}
+Differentiating $g_m = (-1)^m R(\rho_m)$ using $R'(\rho_m) = 0$ gives the Vandermonde Jacobian $J_{m,k} = (-1)^m \rho_m^k$ ($1 \le m \le d-1$, $2 \le k \le d$) with $\det J = \prod_m ((-1)^m \rho_m^2)\prod_{a > b}(\rho_a - \rho_b) \neq 0$. The $j$-th column of $J^{-1}$ corresponds to $W_j(t)$ satisfying $W_j(0) = W_j'(0) = 0$, $W_j(\rho_l) = 0$ ($l \neq j$), and $(-1)^j W_j(\rho_j) = 1$, giving $W_j(t) = \frac{(-1)^j t^2}{\rho_j^2}\prod_{l\neq j}\frac{t - \rho_l}{\rho_j - \rho_l}$. Counting the $j-1$ negative factors $\rho_j - \rho_l$ ($l < j$) yields $\operatorname{sign}(\partial a_2 / \partial g_j) = (-1)^{j+(j-1)} = -1$, so $C_j > 0$ and $\partial v / \partial g_j = -2s(\partial a_2/\partial g_j) = 2s C_j > 0$.
+
+For properness on $\Phi_d^{-1}([1,M]^{d-1})$, on $[\rho_1, 0]$ we have $(1 - t/\rho_1)^{d-1} \le R'(t) \le 1$, so $\cosh(A/2) + 1 \le |\rho_1| \le d(\cosh(A/2) + M)$. Inductively for $j \le d-1$ with $|\rho_{j-1}| \le B_{j-1}(M)$, on the middle-half interval of $[\rho_j, \rho_{j-1}]$ of length $\frac{\rho_{j-1}-\rho_j}{2}$ we have $|R'(t)| \ge (\frac{\rho_{j-1}-\rho_j}{4|\rho_{j-1}|})^{j-1}(\frac{\rho_{j-1}-\rho_j}{4|\rho_j|})^{d-j}$; whenever $|\rho_j| \ge 2B_{j-1}(M)$ (so $\rho_{j-1} - \rho_j \ge |\rho_j|/2$), integrating against $2M \ge g_j + g_{j-1} = \int_{\rho_j}^{\rho_{j-1}}|R'(t)|\,dt$ yields $|\rho_j|^j \le 8^d M B_{j-1}(M)^{j-1}$, bounding $|\rho_j| \le B_j(M) < \infty$. On $[\rho_j, 0]$, $|R'(t)| \le (1 + B_j(M)/(\cosh(A/2)+1))^{d-1} =: C_j(M)$, so for every $2 \le l \le j$, $2 \le g_l + g_{l-1} \le C_j(M)(\rho_{l-1} - \rho_l)$ enforces strict separation $\rho_{l-1} - \rho_l \ge 2/C_j(M) > 0$. Hence $\Phi_d^{-1}([1,M]^{d-1})$ is compact.
+
+Over $\mathbf{1} = (1,\dots,1)$, let $b \in (\rho_1,0)$ satisfy $R(b)=1$ and $a < \rho_{d-1}$ satisfy $R(a) = (-1)^d$. Then $R(t)^2 - 1 = d^{-2}(t-a)(t-b)R'(t)^2$, whose unique normalized solution is $T_d^{\mathrm{norm}}(t) := T_d(\cosh\frac{A}{2d} + \beta_d t)$ with $\beta_d = \frac{\sinh(A/(2d))}{d\sinh(A/2)}$. Thus $\Phi_d^{-1}(\mathbf{1}) = \{T_d^{\mathrm{norm}}\}$ is a singleton. Local invertibility of $D\Phi_d(T_d^{\mathrm{norm}})$ plus properness guarantees that an open neighborhood $V' \cap (1,\infty)^{d-1}$ has a unique preimage for each point. Restricted to $\Phi_d^{-1}((1,\infty)^{d-1})$, $\Phi_d$ is a proper local diffeomorphism onto the connected orthant $(1,\infty)^{d-1}$, hence a finite-sheeted smooth covering map with constant sheet number identically equal to~$1$; thus $\Phi_d : \Phi_d^{-1}((1,\infty)^{d-1}) \to (1,\infty)^{d-1}$ is a global diffeomorphism. To extend to the boundary $\partial[1,\infty)^{d-1}$, for any $\mathbf{g} \in \partial[1,\infty)^{d-1}$ choose $\mathbf{g}^{(k)} \in (1,\infty)^{d-1} \to \mathbf{g}$; by compactness of $\Phi_d^{-1}([1,M]^{d-1})$, a subsequence of $\Phi_d^{-1}(\mathbf{g}^{(k)})$ converges to a preimage $R \in \mathcal{P}_d^{\mathrm{norm}}(A)$, proving surjectivity. Because $D\Phi_d$ is invertible throughout $\mathcal{P}_d^{\mathrm{norm}}(A)$ (in the ambient open set of degree-$d$ polynomials with $d-1$ simple negative critical points), any two distinct preimages of $\mathbf{g} \in \partial[1,\infty)^{d-1}$ would map small neighborhoods onto open sets intersecting $(1,\infty)^{d-1}$ near $\mathbf{g}$, producing two distinct interior preimages and contradicting sheet number~$1$. Hence $\Phi_d : \mathcal{P}_d^{\mathrm{norm}}(A) \to [1,\infty)^{d-1}$ is a global bijection with smooth inverse up to the boundary. Moreover, the augmented map $(a_2,\dots,a_d, A) \mapsto (\Phi_d(a_2,\dots,a_d; A), A)$ has invertible block-triangular Jacobian, so $\Phi_d^{-1}(\mathbf{g}; A)$ depends smoothly on $(\mathbf{g}, A)$ jointly.
+
+Finally, fix any $(g_1,\dots,g_{d-2}) \in [1,\infty)^{d-2}$ ($d \ge 2$) and let $h = g_{d-1} \to \infty$ along $R_h := \Phi_d^{-1}(g_1,\dots,g_{d-2},h)$. For $d=2$, $R_h(\rho_1) = -h \to -\infty$ with $|\rho_1| \ge \cosh(A/2)+1$ forces $|\rho_1| \to \infty$, so $R_h \to T_1^{\mathrm{norm}}$. For $d \ge 3$, set $M := \max_{1 \le j \le d-2} g_j < \infty$. Because $(1 - t/\rho_l) \in (0,1]$ on $[\rho_j, 0]$ for $l > j$ and $|\rho_1| \ge \cosh(A/2)+1$, all bounds $|\rho_j| \le B_j(M)$ and strict separations for $1 \le j \le d-2$ hold \emph{independently} of $h = g_{d-1}$. Hence $\rho_1,\dots,\rho_{d-2}$ remain bounded and separated inside $[-B_{d-2}(M), -(\cosh(A/2)+1)]$, whereas $(-1)^{d-1}R_h(\rho_{d-1}) = h \to \infty$ forces $|\rho_{d-1}| \to \infty$ ($r_{d-1} \to 0$). Any limit point of $(\rho_1,\dots,\rho_{d-2})$ yields a polynomial in $\mathcal{P}_{d-1}^{\mathrm{norm}}(A)$ with critical values $(g_1,\dots,g_{d-2})$, uniquely fixed as $\Phi_{d-1}^{-1}(g_1,\dots,g_{d-2})$, giving uniform convergence on compact sets.
+\end{proof}
+
+\begin{theorem}[Variance Partition]
+Let $\overline{\mathcal{P}}_N(A)$ be the closure of $\mathcal{P}_N^{\mathrm{norm}}(A)$ in normalized inverse-root coordinates $r_1 \ge \dots \ge r_{N-1} \ge 0$ (with effective degree $d = 1 + |\{j : r_j > 0\}|$). Then $\overline{\mathcal{P}}_N(A) = \bigsqcup_{d=1}^N \mathcal{P}_d^{\mathrm{norm}}(A)$. For every $d \in \{1,\dots,N\}$, the minimum of $T_2(R)$ over $\overline{\mathcal{P}}_d(A)$ is $v_d := \frac{1}{d}\coth\frac{A}{2d} > 0$, attained uniquely by $T_d^{\mathrm{norm}}$, and $v_1 > v_2 > \dots > v_N > 0$ partitions $[v_N, v_1] = \bigcup_{m=1}^{N-1}[v_{m+1}, v_m]$.
+\end{theorem}
+
+\begin{proof}
+Along any convergent sequence $R^{(k)} \to R^*$ in inverse-root coordinates with $d - 1$ strictly positive limits $r_1^* \ge \dots \ge r_{d-1}^* > 0$, $R^{(k)} \to R^*$ locally uniformly on $\mathbb{C}$ with $\deg R^* = d$, $(R^*)'(0) = 1$, and $R^*(0) = \cosh(A/2) > 1$. For every $\theta \in [0,\pi]$, Hurwitz's theorem forces all $d$ roots of $R^*(t) = \cos\theta$ to be real and strictly negative (since $R^*(0) > 1$); hence $R^*$ cannot have coalesced critical points ($r_j^* = r_{j+1}^* > 0$) or $|R^*(\rho_j^*)| < 1$ (which would create nonreal roots of $R^*(t)=\cos\theta$ for $\cos\theta$ slightly past $R^*(\rho_j^*)$), so $R^* \in \mathcal{P}_d^{\mathrm{norm}}(A)$. Conversely, every $R \in \mathcal{P}_d^{\mathrm{norm}}(A)$ ($d < N$) lies in $\overline{\mathcal{P}}_N(A)$ by applying the degree-dropping limit of Lemma~S2.1 inductively $N - d$ times. Because $\partial v/\partial g_j > 0$ on $[1,\infty)^{d-1}$, $v$ is strictly minimized on $\mathcal{P}_d^{\mathrm{norm}}(A)$ uniquely at $T_d^{\mathrm{norm}}$, where $\beta_d s = \frac{1}{d}\sinh\frac{A}{2d}$ gives $v_d = \frac{1}{d}\coth\frac{A}{2d}$. Boundary polynomials have effective degree $d' < d$ and minima $v_{d'} > v_d$ because $x \mapsto x\coth x$ increases strictly on $(0,\infty)$.
+\end{proof}
+
+% ==============================================================================
+\section{Vandermonde--KKT Reduction to Zolotarev Polynomials}
+\label{sec:S3}
+% ==============================================================================
+
+\begin{theorem}[Vandermonde--KKT Characterization]
+Let $R \in \overline{\mathcal{P}}_N(A)$ ($R'(0) = 1$) have effective degree $d \le N$ ($0 > \rho_1 > \dots > \rho_{d-1}$) and $T_2(R) = v \in (v_N, v_1)$ (with $v \in (v_{m+1}, v_m)$ or $v = v_m$ for some $m \in \{1,\dots,N-1\}$). Suppose $R$ is a local minimizer or maximizer of $u_3$ or $\phi := c u_3 - u_4$ at fixed $v$ within $\mathcal{P}_d^{\mathrm{norm}}(A)$ (when $d = 2$, the fixed-$v$ slice in $\mathcal{P}_2^{\mathrm{norm}}(A)$ is the singleton $\{Z_{1,h}\} = \{\widetilde{Z}_{2,h}\}$ and Parts~(1)--(2) hold vacuously), and let $\mathcal{A} := \{j \in \{1,\dots,d-1\} : (-1)^j R(\rho_j) = 1\}$. Then for $d \ge 3$ and $v \in (v_d, v_1)$:
+\begin{enumerate}
+\item $|\mathcal{A}| = d - 2$ (exactly one inactive critical point $j_0$).
+\item In the $(d-2)$-dimensional fixed-$a_2$ tangent space $\delta R(t) = \sum_{k=3}^d \delta a_k t^k$, LICQ holds and the unique multipliers $\lambda_j$ satisfying $\sum_{j \in \mathcal{A}} \lambda_j (-1)^j \rho_j^k = \delta_{k,3}$ (skewness) or $= \delta_{k,3} - \gamma\delta_{k,4}$ with $\gamma = s/c$ (kurtosis) for $k = 3,\dots,d$ are
+\begin{equation}
+\lambda_j^{(S)} = \frac{(-1)^{j+1} L_j(0)}{|\rho_j|^3}, \qquad \lambda_j^{(K)} = \frac{(-1)^{j+1} L_j(0)}{|\rho_j|^3}\left(1 - \gamma\sum_{l \in \mathcal{A}\setminus\{j\}} \frac{1}{|\rho_l|}\right), \qquad L_j(t) := \prod_{l \in \mathcal{A}\setminus\{j\}} \frac{t - \rho_l}{\rho_j - \rho_l}.
+\end{equation}
+\item Because $1 - \gamma\sum_{l\in\mathcal{A}\setminus\{j\}} r_l > 1 - \frac{2u_2}{c} = \frac{v}{c} > 0$, $\operatorname{sign}(\lambda_j^{(K)}) = \operatorname{sign}(\lambda_j^{(S)}) = (-1)^{j + \operatorname{pos}_{\mathcal{A}}(j)}$, where $\operatorname{pos}_{\mathcal{A}}(j) \in \{1,\dots,d-2\}$ is the rank of $j$ in $\mathcal{A}$. Consequently:
+\begin{itemize}
+\item The \emph{unique} global minimizer of both $u_3$ and $\phi$ over $\{R \in \overline{\mathcal{P}}_N(A) : T_2(R) = v\}$ is $Z_{m,h} \in \mathcal{P}_{m+1}(A)$ ($v \in (v_{m+1},v_m)$) and $T_m^{\mathrm{norm}}$ ($v = v_m$).
+\item No boundary polynomial of degree $d < N$ is a global maximizer, and the \emph{unique} global maximizer of both $u_3$ and $\phi$ at any $v \in (v_N, v_1)$ is $\widetilde{Z}_{N,h} \in \mathcal{P}_N(A)$ ($h > 1$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textit{(1)} Since $0 \le r_j \le \sum_{l=1}^{N-1} r_l = (c-v)/s < c/s$, the fixed-variance slice $\{R \in \overline{\mathcal{P}}_N(A) : T_2(R) = v\}$ is compact, so global extrema exist. Suppose $|\mathcal{A}| \le d - 3$. On the fixed-$a_2$ affine subspace $(a_3,\dots,a_d)$ near $R$, the simple critical points $\rho_j$ vary smoothly and $G_{\mathcal{A}}(a_3,\dots,a_d) := ((-1)^j R(\rho_j))_{j \in \mathcal{A}}$ has Jacobian $\partial G_j/\partial a_k = (-1)^j \rho_j^k$, whose leading $|\mathcal{A}|\times|\mathcal{A}|$ Vandermonde block ($k = 3,\dots,2+|\mathcal{A}|$) is nonsingular. Defining $P(t) := t^3 \prod_{j\in\mathcal{A}}(1 - t/\rho_j)$ ($\deg P \le d$, $P(0)=P'(0)=P''(0)=0$, $\delta\mathbf{a}(P) \in \ker DG_{\mathcal{A}}$), the Implicit Function Theorem yields a $C^1$ curve $\varepsilon \mapsto R_\varepsilon$ with $R_0 = R$, $\partial_\varepsilon R_\varepsilon|_0 = P$, and $(-1)^j R_\varepsilon(\rho_j(\varepsilon)) \equiv 1$ ($j \in \mathcal{A}$), remaining feasible inside $\mathcal{P}_d^{\mathrm{norm}}(A)$ for small $|\varepsilon|$. Along $R_\varepsilon$, $\partial_\varepsilon u_3|_0 = s^2 \neq 0$ and $\partial_\varepsilon \phi|_0 = c s^2(1 - \gamma\sum_{j \in \mathcal{A}} r_j) > c s^2(1 - \frac{2u_2}{c}) = s^2 v > 0$, contradicting optimality.
+
+\textit{(2)--(3)} When $|\mathcal{A}| = d - 2$, the Jacobian is square Vandermonde (invertible, LICQ). Pairing the KKT equations against arbitrary degree $\le d-3$ polynomials $Q(t) = \sum_{j \in \mathcal{A}} Q(\rho_j) L_j(t)$ gives $\sum_{j \in \mathcal{A}} \lambda_j (-1)^j \rho_j^3 Q(\rho_j) = Q(0)$ (for $S$) or $Q(0) - \gamma Q'(0)$ (for $K$); equating coefficients using $\rho_j^3 = -|\rho_j|^3$ and $L_j'(0) = L_j(0)\sum_{l \in \mathcal{A}\setminus\{j\}} |\rho_l|^{-1}$ yields $\lambda_j^{(S)}$ and $\lambda_j^{(K)}$. Ordering $0 > \rho_1 > \dots > \rho_{d-1}$ gives $\operatorname{sign}(L_j(0)) = (-1)^{\operatorname{pos}_{\mathcal{A}}(j)-1}$, so $\operatorname{sign}(\lambda_j) = (-1)^{j + \operatorname{pos}_{\mathcal{A}}(j)}$. Thus $\lambda_j \ge 0$ for all $j \in \mathcal{A}$ iff $j_0 = d-1$ (selecting $Z_{m,h}$ on $(v_{m+1},v_m)$, and ruling out $d > m$ at $v = v_m$ since $v(Z_{d-1,h}) < v_{d-1} \le v_m$); and $\lambda_j \le 0$ for all $j \in \mathcal{A}$ iff $j_0 = 1$.
+
+To exclude boundary maximizers of effective degree $2 \le d < N$, take $R = \Phi_d^{-1}(g_1,\dots,g_{d-1})$ and define $F(x, h_d) := T_2(\Phi_{d+1}^{-1}(g_1 + x, g_2, \dots, g_{d-1}, h_d))$ for $x \ge 0$ and large $h_d$. By Lemma~S2.1, $\partial_{h_d} F = 2s C_d > 0$, $\partial_x F = 2s C_1 > 0$, and $\lim_{h_d \to \infty} F(x, h_d) = T_2(\Phi_d^{-1}(g_1 + x, \dots, g_{d-1}))$ increases strictly in $x$ with value $v$ at $x = 0$. Hence for every $\varepsilon > 0$ there exists $H(\varepsilon)$ such that $F(0, h_d) < v < F(\varepsilon, h_d)$ for all $h_d \ge H(\varepsilon)$; the Intermediate Value and Implicit Function Theorems therefore yield a unique smooth $\delta(h_d) \in (0, \varepsilon)$ satisfying $F(\delta(h_d), h_d) \equiv v$ and $\delta(h_d) \to 0^+$ as $h_d \to \infty$. Since $g_1 + \delta(h_d)$ stays bounded in $[g_1, g_1+1]$ for large $h_d$, the $h_d$-independent compactness estimates of Lemma~S2.1 apply with $M' = \max(g_1+1, g_2, \dots, g_{d-1})$ and ensure $R^{(h_d)} := \Phi_{d+1}^{-1}(g_1 + \delta(h_d), g_2, \dots, g_{d-1}, h_d) \to R$. Differentiating wrt $-h_d$ gives $dg_1/d(-h_d) = C_d/C_1$ and
+\begin{equation}
+\frac{d R^{(h_d)}}{d(-h_d)} = \frac{C_d}{C_1}W_1(t) - W_d(t) = C_d(r_1 - r_d)t^3 \prod_{l=2}^{d-1}(1 + r_l t),
+\end{equation}
+whose $t^3$-derivative ($u_3$) is $s^2 C_d(r_1 - r_d) > 0$ and $(a_3 - \gamma a_4)$-derivative ($\phi/(c s^2)$) is $C_d(r_1 - r_d)(1 - \gamma\sum_{l=2}^{d-1} r_l) > C_d(r_1 - r_d)\frac{v}{c} > 0$; integrating from $h_d = \infty$ down to large finite $h_d$ strictly increases both $u_3$ and $\phi$. Finally, along $\widetilde{Z}_{N,h}$ as $h \to \infty$, integrating $\widetilde{Z}_{N,h}'(t) = \prod_{j=1}^{N-1}(1 - t/\rho_j) \le 1$ over $[\rho_1, 0]$ gives $\cosh(A/2) + h = \widetilde{Z}_{N,h}(0) - \widetilde{Z}_{N,h}(\rho_1) \le |\rho_1| \to \infty$, so $r_j \le r_1 \to 0$ for all $j$, $u_2 \to 0$, and $v(\widetilde{Z}_{N,h}) \to v_1 = c$, mapping $h \in [1,\infty)$ bijectively onto $[v_N, v_1)$.
+\end{proof}
+
+% ==============================================================================
+\section{Envelope Variational Identities and Strict Concavity along \texorpdfstring{$Z_{m,h}$}{Z\_\{m,h\}}}
+\label{sec:S4}
+% ==============================================================================
+
+\begin{theorem}[Variational Identities and Concavity along $Z_{m,h}$]
+Fix $m \ge 1$ and $A > 0$. Along $Z_{m,h}$ ($h \ge 1$, $Z_{m,h}'(0) = 1$) with $r_j := 1/|\rho_j|$ ($r_1 > \dots > r_m > 0$), $E_1(\mathbf{r}') := \sum_{j=1}^{m-1} r_j$, and $E_2(\mathbf{r}') := \sum_{1 \le i < j \le m-1} r_i r_j$:
+\begin{enumerate}
+\item $dv/dh = 2s C_m > 0$ maps $[1,\infty) \to [v_{m+1}, v_m)$ bijectively.
+\item For $m \ge 2$, $\frac{dr_j}{dv} = \frac{1}{2s(1 - r_m/r_j)} > 0$ ($1 \le j \le m-1$), $\frac{du_3}{dv} = -\frac{s}{2}E_1(\mathbf{r}') < 0$, $\frac{d\phi}{dv} = -\frac{s}{2}(c E_1(\mathbf{r}') - s E_2(\mathbf{r}'))$,
+\begin{equation}
+u_3''(v) = -\frac{1}{4}\sum_{j=1}^{m-1} \frac{1}{1 - r_m/r_j} < -\frac{m-1}{4} < 0, \qquad \phi''(v) = -\frac{1}{4}\sum_{j=1}^{m-1}\frac{c - s(E_1(\mathbf{r}') - r_j)}{1 - r_m/r_j}.
+\end{equation}
+\item $T_3''(v) = 6u_3''(v) < -\frac{3(m-1)}{2} < 0$ and $T_4''(v) = 6c + 24\phi''(v) < -6(m-2)v \le 0$.
+\item For all $m \ge 1$, both $S_{\mathrm{FPT}}(v)$ and $K_{\mathrm{FPT}}(v)$ are strictly quasiconcave (no interior local minimum) on $[v_{m+1},v_m]$, so their minima equal $\min\{s(A/(m+1)), s(A/m)\}$ and $\min\{k(A/(m+1)), k(A/m)\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating $Z_{m,h}$ wrt $h$ yields $W(t) = -C_m t^2 \prod_{j=1}^{m-1}(1 + r_j t)$, from which $u_2'(h) = -s C_m$, $u_3'(h) = -s^2 C_m E_1$, $u_4'(h) = -s^3 C_m E_2$, and $\rho_j'(h) = -W'(\rho_j)/Z''(\rho_j)$ (where $\prod_{l < m, l \neq j}(1 - \rho_j/\rho_l)$ cancels identically between $W'(\rho_j)$ and $Z''(\rho_j)$, leaving $dr_j/dv = \frac{1}{2s(1-r_m/r_j)}$) give (1)--(2) immediately. Because $1 - r_m/r_j \in (0,1)$ and $s(E_1(\mathbf{r}') - r_j) < s E_1(\mathbf{r}') < 2u_2 = c - v < c$,
+\begin{equation}
+\begin{aligned}
+\sum_{j=1}^{m-1}\frac{c - s(E_1(\mathbf{r}') - r_j)}{1 - r_m/r_j} &> \sum_{j=1}^{m-1}\big(c - s(E_1(\mathbf{r}') - r_j)\big) = (m-1)c - (m-2)s E_1(\mathbf{r}') \\
+&\ge (m-1)c - (m-2)(c - v) = c + (m-2)v,
+\end{aligned}
+\end{equation}
+where equality holds at $m = 2$, yielding $T_4''(v) < -6(m-2)v \le 0$ for all $m \ge 2$. For $m = 1$ ($u_3 = u_4 \equiv 0$), $S_{\mathrm{FPT}}'(v) \propto 1 - cv$ has at most one sign change ($+$ to $-$) on $(v_2, v_1)$ and $K_{\mathrm{FPT}}/A$ is a strictly concave quadratic in $v^{-1}$. For $m \ge 2$, concavity gives $T_3(v), T_4(v) > 0$, so at any stationary point $v_0 \in (v_{m+1}, v_m)$, $\frac{v_0^{5/2}}{\sqrt{A}}S_{\mathrm{FPT}}''(v_0) = v_0 T_3''(v_0) - \frac{3T_3(v_0)}{4v_0} < 0$ and $\frac{v_0^3}{A}K_{\mathrm{FPT}}''(v_0) = v_0 T_4''(v_0) - \frac{2T_4(v_0)}{v_0} < 0$, barring any interior local minimum.
+\end{proof}
+
+% ==============================================================================
+\section{Proof of General-\texorpdfstring{$N$}{N} Wampler--Barato Lower Bounds}
+\label{sec:S5}
+% ==============================================================================
+
+\begin{theorem}[General-$N$ Lower Bounds and Sharpness]
+For every $N \ge 2$, $A > 0$, and every positive-rate $N$-state Markov ring, $S_{\mathrm{FPT}} \ge \min_{1 \le n \le N} s(A/n)$ and $K_{\mathrm{FPT}} \ge \min_{1 \le n \le N} k(A/n)$. Equality holds on a finite-rate ring iff $n = N$ minimizes the envelope, uniquely (up to overall time rescaling) at the uniform $N$-ring. For any $n^* < N$ minimizing the envelope, the bound is approached arbitrarily closely by fast equilibration of $N - n^*$ consecutive edges.
+\end{theorem}
+
+\begin{proof}
+Any ring has $R \in \mathcal{P}_N(A)$ with $v \in [v_N, v_1)$ and $v \in [v_{m+1}, v_m]$ for some $m$. Theorems~S3 and S4 force $S_{\mathrm{FPT}}(R) \ge \min\{s(A/m), s(A/(m+1))\}$ (strictly unless $v = v_N$ and $R = T_N^{\mathrm{norm}}$), and analogously for $K_{\mathrm{FPT}}$. To prove sharpness for $n^* < N$, set $k_i^+ = k_i^- = M \to \infty$ on edges $i = n^*,\dots,N-1$, equilibrating $N - n^* + 1$ states uniformly with weight $(N - n^* + 1)^{-1}$ (and let edge $N$ connect states $N \leftrightarrow 1$):
+\begin{itemize}
+\item For $2 \le n^* < N$, set $k_N^+ = (N-n^*+1)e^{A/(2n^*)}$, $k_N^- = e^{-A/(2n^*)}$, $k_{n^*-1}^+ = e^{A/(2n^*)}$, $k_{n^*-1}^- = (N-n^*+1)e^{-A/(2n^*)}$, and $k_i^\pm = e^{\pm A/(2n^*)}$ ($1 \le i \le n^*-2$).
+\item For $n^* = 1$, there is one slow edge ($i = N$ connecting states $N$ and $1$), with both endpoints in the $N$-state fast subnetwork; setting $k_N^\pm = N e^{\pm A/2}$ yields effective exit rates $N \cdot \frac{1}{N} e^{\pm A/2} = e^{\pm A/2}$.
+\end{itemize}
+In both regimes $\Gamma_+/\Gamma_- = e^A$ is exact with $\sqrt{\Gamma_+\Gamma_-} = K M^{N - n^*}$, where $K := N - n^* + 1$. Write $L_M(z) = M L_{\mathrm{fast}} + L_{\mathrm{slow}}(z)$, where $L_{\mathrm{fast}}$ is the symmetric path Laplacian on the $K$ fast states $\{n^*,\dots,N\}$ (and zero elsewhere). By Kirchhoff's Matrix-Tree Theorem (or the path eigenvalues $\mu_r = 2 - 2\cos(\pi r/K)$), the product of the $K - 1 = N - n^*$ nonzero eigenvalues of $-L_{\mathrm{fast}}$ is $\prod_{r=1}^{K-1}(2 - 2\cos\frac{\pi r}{K}) = K$. Decomposing $\mathbb{C}^N$ into the $n^*$-dimensional slow subspace $\operatorname{span}\{e_1,\dots,e_{n^*-1}, \frac{1}{K}\mathbf{1}_{\mathrm{fast}}\}$ and its $(K-1)$-dimensional fast complement via the Schur complement yields
+\begin{equation}
+\det(tI - L_M(z)) = K M^{N - n^*} \det\!\big(tI_{n^*} - L_{\mathrm{eff}}(z)\big) + O(M^{N - n^* - 1}),
+\end{equation}
+where $L_{\mathrm{eff}}(z)$ is the tilted generator of the uniform $n^*$-state ring with rates $e^{\pm A/(2n^*)}$. Dividing by $2\sqrt{\Gamma_+\Gamma_-} = 2 K M^{N - n^*}$ cancels $K M^{N - n^*}$ identically, so $R_M(t) \to T_{n^*}(\cosh\frac{A}{2n^*} + t/2)$ locally uniformly as $M \to \infty$; since the limit has strictly positive slope $R_\infty'(0) = \frac{n^*\sinh(A/2)}{2\sinh(A/(2n^*))} > 0$, the normalized discriminant satisfies $\widehat{R}_M(t) \to T_{n^*}^{\mathrm{norm}}(t)$, giving $S_{\mathrm{FPT}} \to s(A/n^*)$ and $K_{\mathrm{FPT}} \to k(A/n^*)$.
+\end{proof}
+
+% ==============================================================================
+\section{Exact Markov Realizability of \texorpdfstring{$\mathcal{P}_N(A)$}{P\_N(A)}}
+\label{sec:S6}
+% ==============================================================================
+
+\begin{theorem}[Periodic Jacobi and Doob Realizability]
+For every $N \ge 2$ and $A > 0$, every $R \in \mathcal{P}_N(A)$ is the Floquet discriminant of a strictly positive-rate $N$-state Markov ring with affinity $A$.
+\end{theorem}
+
+\begin{proof}
+By the inverse discriminant theorem for periodic Jacobi matrices~\cite{vanMoerbeke1976,Teschl2000,Simon2011}, since $(-1)^j R(\rho_j) \ge 1$ and $R^{-1}(\{\pm 1\}) \subset (-\infty, 0)$, there exists an $N$-periodic Jacobi matrix $H_\theta$ with off-diagonal couplings $a_1,\dots,a_N > 0$ (with $\prod_{i=1}^N a_i = (2c_N)^{-1}$ fixed by the positive leading coefficient $c_N > 0$ of $R$) and real diagonals $b_1,\dots,b_N$ obeying $\det(tI - H_\theta) = 2(\prod_{i=1}^N a_i)(R(t) - \cos\theta)$. Setting $M := H_{-iA/2}$ yields an irreducible Metzler matrix; applying Perron--Frobenius to the irreducible nonnegative matrix $M + c_0 I$ ($c_0 = \max_i |b_i|$) gives a simple dominant real eigenvalue $\lambda_{\max}(M)$. Since $R(0) = \cosh(A/2)$ implies $\det(-M) = 0$ and $R'(t) > 0$ on $[0,\infty)$ prevents positive eigenvalues, we have $\lambda_{\max}(M) = 0$. Letting $d > 0$ be the Perron--Frobenius left eigenvector ($d^T M = 0$) and $D = \operatorname{diag}(d)$, the Doob transform $L(0) := D M D^{-1}$ has strictly positive rates $k_i^+ = \frac{d_{i+1}}{d_i}a_i$, $k_i^- = \frac{d_i}{d_{i+1}}a_i$ ($i < N$), $k_N^\pm = (\frac{d_1}{d_N})^{\pm 1} a_N e^{\pm A/2}$, $1^T L(0) = 0$, affinity $A$, and discriminant $R$. By Borg's theorem for periodic Jacobi matrices (zero open gaps fix $a_i$ and $b_i$ uniformly; for $N = 2$ this follows directly from $(b_1 - b_2)^2/4 + (a_1 - a_2)^2 = 0$) together with uniqueness of $d$, $T_N^{\mathrm{norm}}$ is realized uniquely up to overall time rescaling by the uniform $N$-state ring. Closed forms also hold directly: for $N = 2$, $k_1^+ = r e^{A/2}$, $k_1^- = r$, $k_2^+ = e^{A/2}$, $k_2^- = 1$ solving $\frac{r}{(r+1)^2} = \frac{c-v}{2}\frac{(e^{A/2}+1)^2}{e^A - 1} \in (0, \frac{1}{4}]$ for $v \in [v_2, v_1)$ (yielding $r > 0$); for $N = 3$ along $\widetilde{Z}_{3,h}$, $a_1 = a_2 = a$, $a_3 = \tilde{a} = 1$, $b_1 = b_3 = b < 0$, $b_2 = b - \tilde{a} + a^2/\tilde{a}$ yield $R(t) - 1 = \frac{(t-(b-\tilde{a}))^2(t - b - \tilde{a} - a^2/\tilde{a})}{2a^2\tilde{a}}$ with $\rho_2 = b - \tilde{a}$, $\rho_1 = b + \frac{2u+1}{3}\tilde{a} > \rho_2$, and $u = a^2 \ge 1$ solving $\frac{2(u-1)^2(u+8)}{27u} = h - 1$, where choosing $b < -(a^2/\tilde{a} + \tilde{a})$ along the strictly decreasing cubic $R(0) = \cosh(A/2)$ (as a function of $b$) guarantees $\rho_1 < 0$.
+\end{proof}
+
+% ==============================================================================
+\section{Exact Upper Bounds for \texorpdfstring{$N = 2, 3$}{N = 2, 3} and General-\texorpdfstring{$N$}{N} Strict Quasiconcavity}
+\label{sec:S7}
+% ==============================================================================
+
+\begin{theorem}[Exact Upper Bounds for $N = 2$ and $N = 3$]
+\begin{enumerate}
+\item ($N = 2$): Let $A_S^{(2)*} := 2\ln(2+\sqrt{3}) \approx 2.63391579$ and $A_K^{(2)*} := 2\operatorname{arccosh}(1+\sqrt{2}) \approx 3.05714184$. For $A \le A_S^{(2)*}$ (resp.\ $A_K^{(2)*}$), $S_{\max}^{(2)}(A) = s(A/2)$ (resp.\ $K_{\max}^{(2)}(A) = k(A/2)$). For $A > A_S^{(2)*}$, $S_{\max}^{(2)}(A) = 2\sqrt{A}\, c^{3/2}$ at $v_S^* = 1/c$; for $A > A_K^{(2)*}$, $K_{\max}^{(2)}(A) = 3A(4c^4 - 3c^2 + 1)/c$ at $v_K^* = c/(2c^2 - 1)$.
+\item ($N = 3$): Along $\widetilde{Z}_{3,h}$ parameterized by $q := \frac{3(2x+1)}{2\sqrt{x^2-1}} s r_2 \in (0, 1]$ ($x = \cosh(A/6)$), $\frac{dv}{dq} < 0$, $\operatorname{sign}(dS/dq) = \operatorname{sign}(P_S(x,q))$ (a strictly convex quadratic in $q$), and $\operatorname{sign}(dK/dq) = \operatorname{sign}(Q_K(x,q))$ (a strictly convex cubic in $q$ on $[0,1]$). Thus $S_{\max}^{(3)}(A) = s(A/3)$ iff $A \le A_S^{(3)*} := 6\operatorname{arccosh}(x_S^{(3)}) \approx 3.03745759$ ($4x^3 - 6x + 1 = 0$), and $K_{\max}^{(3)}(A) = k(A/3)$ iff $A \le A_K^{(3)*} := 6\operatorname{arccosh}(x_K^{(3)}) \approx 3.52807165$ ($8x^4 - 2x^3 - 16x^2 + 6x + 3 = 0$). In particular, the $N=2$ thresholds do not carry over to $N \ge 3$: e.g., at $A = 6\operatorname{arccosh}(1.10) \approx 2.66141 > A_S^{(2)*}$ and $A = 6\operatorname{arccosh}(1.14) \approx 3.13898 > A_K^{(2)*}$, the exact cubic maxima coincide with $s(A/3) \approx 4.12456$ and $k(A/3) \approx 28.16689$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $N=2$, $u_3 = u_4 = 0$, so $dS/dv \propto 1 - cv$ and $dK/dv \propto c - (2c^2 - 1)v$. For $N=3$, enforcing $R(\rho_2) = 1$ in $R(t) = \cosh(A/2) + t + \frac{r_1+r_2}{2}t^2 + \frac{r_1 r_2}{3}t^3$ gives $\cosh(A/2) - \frac{1}{2r_2} + \frac{r_1}{6r_2^2} = 1$, i.e., $w = 3z - 6z^2 \tau_4$ ($w := s r_1$, $z := s r_2$, $\tau_4 := \tanh(A/4) = \frac{(x-1)(2x+1)^2}{(4x^2-1)\sqrt{x^2-1}}$). Setting $z = q z_{\mathrm{unif}}$ with $z_{\mathrm{unif}} = \frac{2\sqrt{x^2-1}}{3(2x+1)}$ gives $w - z = 2z\big(1 - \frac{2q(x-1)}{2x-1}\big) > 0$ on $(0,1]$ and $-R(\rho_1)$ strictly decreasing in $q$ (bijecting $q \in (0,1] \leftrightarrow h \in [1,\infty)$), with $\frac{dv}{dq} = -\frac{8\sqrt{x^2-1}(2(1-q)(x-1)+1)}{3(2x-1)(2x+1)} < 0$. Clearing positive denominators in $2v\frac{dT_3}{dq} - 3T_3\frac{dv}{dq}$ and $v\frac{dT_4}{dq} - 2T_4\frac{dv}{dq}$ yields $\operatorname{sign}(dS/dq) = \operatorname{sign}(P_S(x,q))$ and $\operatorname{sign}(dK/dq) = \operatorname{sign}(Q_K(x,q))$, where
+\begin{equation}
+\begin{aligned}
+P_S(x,q) &= 8(x-1)^2(x+1)(8x^3 - 6x - 1)q^2 - 12x(x-1)(x+1)(2x-1)(4x^2-3)q + 9, \\
+Q_K(x,q) &= -\Big[(128x^9 - 192x^8 - 288x^7 + 528x^6 + 144x^5 - 480x^4 + 64x^3 + 144x^2 - 48x)q^3 \\
+&\quad + (-576x^9 + 576x^8 + 1440x^7 - 1440x^6 - 1188x^5 + 1188x^4 + 288x^3 - 288x^2 + 36x - 36)q^2 \\
+&\quad + (576x^9 - 288x^8 - 1440x^7 + 720x^6 + 1188x^5 - 594x^4 - 252x^3 + 126x^2 - 72x + 36)q - 108x^3 + 81x\Big].
+\end{aligned}
+\end{equation}
+Evaluating at $q = 1$ gives $P_S(x,1) = -(2x-1)(2x+1)^2(4x^3 - 6x + 1)$ and $Q_K(x,1) = -x(2x-1)(2x+1)^3(8x^4 - 2x^3 - 16x^2 + 6x + 3)$. With $t = x - 1 > 0$, $4x^3 - 6x + 1 = 4t^3 + 12t^2 + 6t - 1$ and $8x^4 - 2x^3 - 16x^2 + 6x + 3 = 8t^4 + 30t^3 + 26t^2 - 1$ increase strictly from $-1$, fixing unique roots $x_S^{(3)} < 1.14$ and $x_K^{(3)} < 1.18$. Since $8x^3 - 6x - 1 > 1$, $\partial_q^2 P_S > 0$; for $x \in (1, x_S^{(3)}]$, $\partial_q P_S(x,1) = 4(x-1)(x+1)(2x+1)(4x^3 - 12x^2 + 3x + 4) < 0$ (as $g_S(1) = -1$ and $g_S'(x) = 12x^2 - 24x + 3 < 0$ on $[1, 1.2]$), so $P_S(x,q) > P_S(x,1) \ge 0$ on $[0,1)$. Similarly, $\partial_q^2 Q_K(x,q)$ is affine in $q$ with $\partial_q^2 Q_K(x,0) = 72(x-1)^2(x+1)((4x^3-3x)^2 + 1) > 0$ and $\partial_q^2 Q_K(x,1) = 24(x-1)^2(x+1)(2x+1)(8t^5 + 44t^4 + 86t^3 + 65t^2 + 14t + 2) > 0$, so $Q_K$ is strictly convex on $[0,1]$; for $x \in (1, x_K^{(3)}]$, $\partial_q Q_K(x,1) = 6(x-1)(x+1)(2x+1)^2(8x^5 - 20x^4 + 2x^3 + 15x^2 - 6) < 0$ (as $g_K(1) = -1$ and $g_K'(x) = 2x(20t^3 + 20t^2 - 17t - 2) < 0$ on $t \in [0, 0.2]$), giving $Q_K(x,q) > Q_K(x,1) \ge 0$ on $[0,1)$. Above threshold, $P_S(x,1) < 0 < P_S(x,0) = 9$ and $Q_K(x,1) < 0 < Q_K(x,0) = 27x(4x^2-3)$ yield unique interior maxima.
+\end{proof}
+
+\begin{theorem}[General-$N$ Bifurcation Thresholds and Universal Strict Quasiconcavity]
+Fix any $N \ge 2$ and $A > 0$. Let $x := \cosh\frac{A}{2N} > 1$ and $\mu := \cos\frac{\pi}{N} \in [0, 1)$.
+\begin{enumerate}
+\item At $h = 1$ along $\widetilde{Z}_{N,h}$, $\left.\frac{dS}{dv}\right|_{h=1} > 0 \iff 2x^3 - 3x + \mu > 0$ and $\left.\frac{dK}{dv}\right|_{h=1} > 0 \iff 2x^4 - \mu x^3 - 4x^2 + 3\mu x + 1 - \mu^2 > 0$, each possessing a unique root $x_S^{(N)}, x_K^{(N)} \in (1,\infty)$ and defining $A_S^{(N)*} \uparrow \frac{2\pi}{\sqrt{3}}$ and $A_K^{(N)*} \uparrow \frac{2\pi}{5^{1/4}}$ as $N \to \infty$.
+\item Both $s(a)$ and $k(a)$ are strictly quasiconvex (unimodal) on $(0,\infty)$, so $\max_{1\le n\le N} s(A/n) = \max\{s(A), s(A/N)\}$ and similarly for $k$. Along $\widetilde{Z}_{N,h}$ as $v \to c^-$, $S_{\mathrm{FPT}} \to s(A)$ from above with $\left.\frac{dS}{dv}\right|_{v=c^-} = -\frac{3\sqrt{A}(c^2-1)}{2c^{5/2}} < 0$ and $K_{\mathrm{FPT}} \to k(A)$ from above with $\left.\frac{dK}{dv}\right|_{v=c^-} = -\frac{12A(c^2-1)}{c^2} < 0$.
+\item Along $\widetilde{Z}_{N,h}$, $S_{\mathrm{FPT}}(v)$ and $K_{\mathrm{FPT}}(v)$ are strictly quasiconcave on $[v_N, v_1)$ for every $N \ge 2$ and $A > 0$. Thus $S_{\max}^{(N)}(A) = s(A/N)$ iff $A \le A_S^{(N)*}$, and $K_{\max}^{(N)}(A) = k(A/N)$ iff $A \le A_K^{(N)*}$; above each threshold, the global maximum is attained at an interior point whose optimal variance $v^*$ and normalized discriminant $\widetilde{Z}_{N,h^*}$ are unique (satisfying $P_1^2 = 2P_2$ and $P_1^3 = 4P_3$ for $N \ge 3$), strictly exceeding $\max_{1\le n\le N} s(A/n)$ and $\max_{1\le n\le N} k(A/n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textit{(1)} At $h = 1$, since $|\rho_1| = \frac{x - \mu}{\beta_N}$ with $\beta_N = \frac{\sqrt{x^2-1}}{N s}$, we obtain $sr_1 = \frac{s\beta_N}{x-\mu} = \frac{\sqrt{x^2-1}}{N(x-\mu)}$. Using Lemma~S2.1's tangent vector $W_1(t)$ at $T_N^{\mathrm{norm}}$ ($\frac{du_3}{dv} = -\frac{s}{2}\sum_{l=2}^{N-1} r_l$, $\frac{d\phi}{dv} = -\frac{s}{2}(c\sum_{l=2}^{N-1} r_l - s\sum_{2 \le i < j} r_i r_j)$) together with $s\sum_{l=1}^{N-1} r_l = c - v_N$ and $s^2 E_2(\mathbf{r}) = \frac{1}{2}(T_3(v_N) - 3cv_N + 1)$ gives $\left.\frac{dT_3}{dv}\right|_{h=1} = 3(v_N + sr_1)$ and $\left.\frac{dT_4}{dv}\right|_{h=1} = 6T_3(v_N) + 12sr_1(v_N + sr_1)$. Substituting $v_N = c_N/N$, $T_3(v_N) = (3c_N^2 - 1)/N^2$, $T_4(v_N) = (15c_N^3 - 9c_N)/N^3$, and $c_N = \frac{x}{\sqrt{x^2-1}}$ yields $\left.\frac{dS}{dv}\right|_{h=1} \propto 2x^3 - 3x + \mu$ and $\left.\frac{dK}{dv}\right|_{h=1} \propto 2x^4 - \mu x^3 - 4x^2 + 3\mu x + 1 - \mu^2$. Writing $x = 1 + t$ ($t > 0$) gives $2t^3 + 6t^2 + 3t - (1-\mu)$ and $2t^4 + (8-\mu)t^3 + (8-3\mu)t^2 - (1-\mu)^2$, proving uniqueness of $x_S^{(N)}, x_K^{(N)}$ on $(1,\infty)$. Setting $t = y_0/N^2$ and $1 - \mu = \frac{\pi^2}{2N^2} + O(N^{-4})$ yields $3y_0 \to \frac{\pi^2}{2}$ ($y_0 \to \frac{\pi^2}{6} \implies A_S^{(N)*} \to \frac{2\pi}{\sqrt{3}}$) and $5y_0^2 \to \frac{\pi^4}{4}$ ($y_0 \to \frac{\pi^2}{2\sqrt{5}} \implies A_K^{(N)*} \to \frac{2\pi}{5^{1/4}}$).
+
+To prove strict monotonicity in $N$, treat $\theta := \pi/N \in (0, \pi/2]$ and $y := A/(2N) > 0$ continuously, with $x = \cosh y > 1$ and $w := \sinh^2 y = x^2 - 1 > 0$. Along the bifurcation curve $\mu = \mu(x)$, $\theta(y) = \arccos\mu(\cosh y)$ satisfies $\theta(0^+) = 0$ and $A = 2\pi y/\theta(y)$; hence showing that $\theta'(y) > 0$ increases strictly in $y$ guarantees that $\theta(y)/y = \frac{1}{y}\int_0^y \theta'(u)\,du$ increases strictly with $y$, so $A(\theta)$ decreases strictly with $\theta$ (increases strictly with $N$). Using $dx/dy = \sqrt{w}$ gives $\theta'(y)^2 = (-\mu'(x))^2 / \big[(1 - \mu(x)^2)/w\big]$:
+\begin{itemize}
+\item \emph{Skewness}: $\mu_S(x) = 3x - 2x^3$ maps $w \in (0, 1/2]$ onto $\mu \in [0, 1)$, with $-\mu_S'(x) = 3(2w+1)$ and $\frac{1 - \mu_S(x)^2}{w} = 3 - 4w^2 \ge 2$. Thus $\theta_S'(y)^2 = \frac{9(2w+1)^2}{3 - 4w^2}$ increases strictly with $w$ (hence $y$).
+\item \emph{Kurtosis}: solving the quartic for $\mu \in [0, 1)$ gives $\mu_K(x) = \frac{1}{2}\big(-x(x^2-3) - (x^2-1)\sqrt{x^2+4}\big)$ on $w \in (0, 1/\sqrt{2}]$. Its numerator $-\mu_K'(x) = \frac{1}{2}\big(\frac{3x^3+7x}{\sqrt{x^2+4}} + 3(x^2-1)\big)$ increases strictly in $x \ge 1$ since $\frac{d}{dx}\frac{3x^3+7x}{\sqrt{x^2+4}} = \frac{6x^4+36x^2+28}{(x^2+4)^{3/2}} > 0$, while its denominator $\frac{1 - \mu_K(x)^2}{w} = \frac{1}{2}\big((2-w)\sqrt{(w+1)(w+5)} - w(w+1)\big) > 0$ decreases strictly on $(0, 1/\sqrt{2}]$ because $\frac{d}{dw}\big[\frac{1-\mu_K^2}{w}\big] = \frac{1}{2}\big(\frac{1-7w-2w^2}{\sqrt{(w+1)(w+5)}} - (2w+1)\big) < \frac{1}{2}\big(\frac{1}{\sqrt{5}} - 1\big) < 0$ for all $w > 0$.
+\end{itemize}
+Thus both $\theta_S'(y)$ and $\theta_K'(y)$ increase strictly, establishing $A_S^{(N)*} \uparrow \frac{2\pi}{\sqrt{3}}$ and $A_K^{(N)*} \uparrow \frac{2\pi}{5^{1/4}}$ for all $N \ge 2$.
+
+\textit{(2)} Writing $a = 2u$ ($u > 0$) and $C = \coth u > 1$ ($dC/du = 1 - C^2$), we obtain
+\begin{equation}
+\frac{d\ln s(2u)}{du} = \frac{3(C^4 - 1)}{2u C(3C^2 - 1)}\!\left(\frac{C(3C^2 - 1)}{3(C^4 - 1)} - u\right), \qquad \frac{d\ln k(2u)}{du} = \frac{(C^2 - 1)(5C^2 + 3)}{u C(5C^2 - 3)}\!\left(\frac{C(5C^2 - 3)}{(C^2 - 1)(5C^2 + 3)} - u\right).
+\end{equation}
+Differentiating the inner parentheses wrt $u$ yields $-\frac{2(3C^4 - 6C^2 - 1)}{3(C^2-1)(C^2+1)^2}$ and $-\frac{8C^2(5C^2 - 9)}{(C^2-1)(5C^2+3)^2}$ respectively, each changing sign once from $-$ (small $u$) to $+$ (large $u$). Since as $u \to 0^+$ the inner parentheses behave as $-\frac{2}{3}u^3 + O(u^4) < 0$ and $-\frac{8}{15}u^3 + O(u^4) < 0$, while as $u \to \infty$ ($C \to 1^+$) both diverge to $+\infty$, each crosses $0$ exactly once from $-$ to $+$, proving strict unimodality on $(0,\infty)$. As $h \to \infty$ along $\widetilde{Z}_{N,h}$, Maclaurin's inequality gives $0 \le u_3 \le \frac{N-2}{6(N-1)}(c-v)^2 = O((c-v)^2)$ and $0 \le u_4 = O((c-v)^3)$; moreover, since $r_l \to 0$ for all $l$ (Theorem~S3), the exact derivative identities $\frac{du_3}{dv} = -\frac{s}{2}\sum_{l=2}^{N-1} r_l \to 0$ and $\frac{d\phi}{dv} = -\frac{s}{2}(c\sum_{l=2}^{N-1} r_l - s\sum_{2 \le i < j} r_i r_j) \to 0$ hold as $v \to c^-$. Substituting into Theorem~S1(3) yields both the endpoint values and the exact negative limiting slopes $\lim_{v \to c^-} S_{\mathrm{FPT}}'(v) = -\frac{3\sqrt{A}(c^2-1)}{2c^{5/2}} < 0$ and $\lim_{v \to c^-} K_{\mathrm{FPT}}'(v) = -\frac{12A(c^2-1)}{c^2} < 0$.
+
+\textit{(3)} The case $N = 2$ is established directly in Theorem~S7(1); assume now $N \ge 3$ and $h > 1$. Then $\widetilde{Z}_{N,h}(t)^2 - 1 = 0$ has $4$ simple roots $0 > e_1 > e_2 > \rho_1 > e_3 > e_4$ and $N-2$ double roots ($\rho_2,\dots,\rho_{N-1}$). Matching degrees and leading coefficients gives $N^2(\widetilde{Z}_{N,h}(t)^2 - 1)(t - \rho_1)^2 = Q_4(t)\widetilde{Z}_{N,h}'(t)^2$ ($Q_4(t) = \prod_{k=1}^4 (t - e_k)$). On $(e_1, 0]$ (and on $[e_3, e_2]$), $Q_4(t) \ge 0$, and normalizing the sign via $g'(0) = 1$ with $t_k := 1/|e_k| > 0$ ($t_1 > t_2 > r_1 > t_3 > t_4 > 0$) and $P_p := \sum_{k=1}^4 t_k^p$ gives $g'(u) = (1 - s r_1 u)\prod_{k=1}^4 (1 - s t_k u)^{-1/2} = (1 - s r_1 u)(1 + \alpha_1(su) + \alpha_2(su)^2 + \alpha_3(su)^3 + O(u^4))$, where $\alpha_1 = \frac{P_1}{2}$, $\alpha_2 = \frac{P_2}{4} + \frac{P_1^2}{8}$, and $\alpha_3 = \frac{P_3}{6} + \frac{P_1 P_2}{8} + \frac{P_1^3}{48}$, yielding exact cumulants in $(r_1, P_1, P_2, P_3)$:
+\begin{equation}
+v = \frac{s}{2}(P_1 - 2r_1), \qquad T_3 = \frac{s^2}{4}(P_1^2 + 2P_2 - 4r_1 P_1), \qquad T_4 = \frac{s^3}{8}\big(P_1^3 + 6P_1 P_2 + 8P_3 - 6r_1(P_1^2 + 2P_2)\big).
+\end{equation}
+Differentiating $\widetilde{Z}_{N,h}(e_k(h), h) = \pm 1$ wrt $h$ cancels $\prod_{j=2}^{N-1}(1 - e_k/\rho_j)$ identically between $W_1(e_k) = -C_1 e_k^2 \prod_{j=2}^{N-1}(1 - e_k/\rho_j)$ and $\widetilde{Z}_{N,h}'(e_k) = (1 - e_k/\rho_1)\prod_{j=2}^{N-1}(1 - e_k/\rho_j)$, giving $\frac{de_k}{dh} = \frac{C_1 e_k^2}{1 - e_k/\rho_1}$; dividing by $\frac{dv}{dh} = 2s C_1$ yields the autonomous band-edge system
+\begin{equation}
+\frac{d t_k}{dv} = \frac{1}{e_k^2}\frac{de_k}{dv} = \frac{1}{2s}\frac{t_k}{t_k - r_1} \qquad (k = 1, 2, 3, 4),
+\end{equation}
+so $dP_p/dv = \frac{p}{2s} D_p(r_1)$ with $D_p(r) := \sum_{k=1}^4 \frac{t_k^p}{t_k - r}$ ($D_2 = P_1 + r D_1$, $D_3 = P_2 + r P_1 + r^2 D_1$). Meanwhile, differentiating $\widetilde{Z}_{N,h}$ wrt $h$ as in Part~(1) (valid for all $h \ge 1$) gives $T_3'(v) = 3(v + sr_1) = 3s\alpha_1$ and $T_4'(v) = 6T_3 + 12sr_1(v + sr_1) = 12s^2\alpha_2$. Substituting into $2v T_3'(v) - 3T_3(v)$ and $v T_4'(v) - 2T_4(v)$ cancels $r_1$ identically:
+\begin{equation}
+S_{\mathrm{FPT}}'(v) = \frac{3\sqrt{A}\,s^2}{8 v^{5/2}}\big(P_1^2 - 2P_2\big), \qquad K_{\mathrm{FPT}}'(v) = \frac{As^3}{2v^3}\big(P_1^3 - 4P_3\big).
+\end{equation}
+Differentiating once more at any stationary point $v_0 \in (v_N, v_1)$ gives
+\begin{align}
+\left.S_{\mathrm{FPT}}''(v_0) < 0 \iff D_1(r_1) < \operatorname{rhs}_S(r_1) := \frac{2P_1}{P_1 - 2r_1}\right|_{P_1^2 = 2P_2}, \\
+\left.K_{\mathrm{FPT}}''(v_0) < 0 \iff D_1(r_1) < \operatorname{rhs}_K(r_1) := \frac{4(P_2 + r_1 P_1)}{P_1^2 - 4r_1^2}\right|_{P_1^3 = 4P_3}.
+\end{align}
+We verify both inequalities in three steps:
+\begin{itemize}
+\item \emph{Step A ($t_1 > s_0 := t_2 + t_3 + t_4$ and $r_1 < r_g := \sqrt{t_2 t_3}$)}: At $P_1^2 = 2P_2$, $(t_1 - s_0)^2 = 4(t_2 t_3 + t_2 t_4 + t_3 t_4) > (t_2 - s_0)^2 \implies t_1 > s_0$. At $P_1^3 = 4P_3$, $\psi(u) := (u+s_0)^3 - 4(u^3+t_2^3+t_3^3+t_4^3)$ is strictly concave on $[t_2,\infty)$ ($\psi''(u) = 6(s_0 - 3u) < 0$) with $\psi(t_2) > 0, \psi(s_0) > 0 \implies t_1 > s_0$. Thus $t_1 + t_4 > t_2 + t_3$. Integrating $\frac{\widetilde{Z}_{N,h}'(t)}{\sqrt{\widetilde{Z}_{N,h}(t)^2 - 1}}$ over $[e_3, e_2]$ ($\widetilde{Z}_{N,h}(e_2) = \widetilde{Z}_{N,h}(e_3) = -1$) and substituting $t = -1/u$ ($u \in [t_3, t_2]$) gives $\int_{t_3}^{t_2}(\frac{1}{r_1} - \frac{1}{u})\frac{\tilde{w}(u)\,du}{\sqrt{(t_2-u)(u-t_3)}} = 0$ with $\tilde{w}(u) := ((t_1 - u)(u - t_4))^{-1/2}$. Under the involution $I(u) := r_g^2/u = t_2 t_3 / u$, the pullback gives $\frac{|dI(u)|}{\sqrt{(t_2 - I(u))(I(u) - t_3)}} = \frac{r_g}{u}\,\frac{du}{\sqrt{(t_2-u)(u-t_3)}}$ and $f(I(u))\frac{r_g}{u} = -f(u)$ for $f(u) := \frac{1}{r_g} - \frac{1}{u}$, reversing the sign of the signed measure. Symmetrizing yields $\int_{t_3}^{t_2}(\frac{1}{r_g} - \frac{1}{u})\tilde{w}(u)\frac{du}{\sqrt{(t_2-u)(u-t_3)}} = \frac{1}{2}\int_{t_3}^{t_2}(\frac{1}{r_g}-\frac{1}{u})(\tilde{w}(u) - \tilde{w}(t_2 t_3/u))\frac{du}{\sqrt{(t_2-u)(u-t_3)}} < 0$, because $(t_1 - \frac{t_2 t_3}{u})(\frac{t_2 t_3}{u} - t_4) - (t_1 - u)(u - t_4) = \frac{(u^2 - t_2 t_3)(u^2 - (t_1+t_4)u + t_2 t_3)}{u^2}$ and $u^2 + t_2 t_3 \le (t_2 + t_3)u < (t_1+t_4)u$ on $[t_3,t_2]$, forcing $r_1 < r_g$.
+\item \emph{Step B (Monotonicity on $(t_3, t_2)$)}: By Jensen's inequality on $u \mapsto u/(u-r)^2$, $D_1'(r) > \frac{4(t_1+t_2)}{(t_1+t_2-2r)^2} > \frac{4P_1}{(P_1-2r)^2} = \operatorname{rhs}_S'(r)$. For kurtosis, Cauchy--Schwarz ($P_2^2 \le P_1 P_3$) combined with $P_1^3 = 4P_3$ yields $2P_2 \le P_1^2$, whence $\operatorname{rhs}_K'(r) = \frac{4(P_1^3 + 8r P_2 + 4r^2 P_1)}{(P_1^2 - 4r^2)^2} \le \frac{4P_1(P_1 + 2r)^2}{(P_1^2 - 4r^2)^2} = \frac{4P_1}{(P_1 - 2r)^2} < D_1'(r)$. Hence $r_1 < r_g$ reduces both checks to $r = r_g$.
+\item \emph{Step C (Positivity at $r_g = \sqrt{t_2 t_3}$)}: Using $\frac{t_2}{t_2-r_g} + \frac{t_3}{t_3-r_g} = 1$, $D_1(r_g) < 2 + \frac{r_g}{t_1 - r_g}$. For skewness, $\operatorname{rhs}_S(r_g) - (2 + \frac{r_g}{t_1 - r_g}) = \frac{r_g(3t_1 - s_0 - 2r_g)}{(P_1 - 2r_g)(t_1 - r_g)} > 0$. For kurtosis, Newton's identity $4P_3 - P_1^3 = 12\sigma_3 - 3P_1(P_1^2 - 2P_2) = 0$ ($\sigma_3 := \sum_{i<j<k} t_i t_j t_k$) yields $2P_2 = P_1^2 - 4\sigma_3/P_1$. Writing $d := (\sqrt{t_2} - \sqrt{t_3})^2 > 0$ ($s_0 = 2r_g + d + t_4$), $b := t_1 - s_0 > 0$, and $\sigma_3 = r_g^2(t_1 + t_4) + t_1 t_4(2r_g + d)$ gives $\operatorname{rhs}_K(r_g) - (2 + \frac{r_g}{t_1 - r_g}) = \frac{N_K}{P_1(P_1^2 - 4r_g^2)(t_1 - r_g)}$ with
+\begin{equation}
+\begin{aligned}
+N_K &= 3 r_g\, b^3 + 2\big(d(7r_g - 4t_4) + r_g(12r_g - t_4)\big) b^2 \\
+&\quad + 4\big(d^2(5r_g - 4t_4) + d(18r_g^2 - 4r_g t_4 - 4t_4^2) + r_g(17r_g^2 + 4r_g t_4 - 3t_4^2)\big) b \\
+&\quad + 8(d + r_g + t_4)\big(d^2(r_g - t_4) + d(4r_g^2 - 2r_g t_4 - t_4^2) + r_g(4r_g^2 - r_g t_4 - t_4^2)\big).
+\end{aligned}
+\end{equation}
+Substituting $r_g = t_4 + \delta$ ($\delta > 0$, since $r_g > t_3 > t_4 > 0$) turns every bracket above into a positive-coefficient polynomial in $(\delta, t_4)$ (and the full expansion of $N_K$ is a $29$-term polynomial in $(b, d, \delta, t_4)$ with strictly positive integer coefficients ranging from $3$ to $248$), proving $N_K > 0$.
+\end{itemize}
+Thus every stationary point is a strict local maximum, proving strict quasiconcavity on $[v_N, v_1)$. Consequently: (i) for $A < A_S^{(N)*}$, $S_{\mathrm{FPT}}'(v_N^+) < 0$ forces $S_{\mathrm{FPT}}'(v) < 0$ on $(v_N, v_1)$, so $S_{\max}^{(N)}(A) = s(A/N)$ uniquely (up to overall time rescaling) at $h = 1$; (ii) at $A = A_S^{(N)*}$, joint continuity of $\widetilde{Z}_{N,h}(t; A)$ in $(h, A)$ (Lemma~S2.1) yields $S_{\mathrm{FPT}}(v) \le s(A/N)$ on $[v_N, v_1)$ (strictly on $(v_N, v_1)$, since an interior equality $v_0$ would have $S_{\mathrm{FPT}}''(v_0) < 0$ and force an interior local minimum in $(v_N, v_0)$); and (iii) for $A > A_S^{(N)*}$, $S_{\mathrm{FPT}}'(v_N^+) > 0$ and $S_{\mathrm{FPT}}'(v_1^-) < 0$ force a unique interior global maximum $v_S^* \in (v_N, v_1)$ (with $P_1^2 = 2P_2$), strictly exceeding both $s(A/N)$ and $s(A)$, hence exceeding $\max_{1\le n\le N} s(A/n)$ (and analogously for $K_{\mathrm{FPT}}$). Note finally that the numerical crossover values in Table~1 of Wampler and Barato~\cite{WamplerBarato2022} closely track the \emph{minima} of $S_{\max}^{(N)}(A)$ and $K_{\max}^{(N)}(A)$ (e.g., at $A \approx 2.8384, 3.2707$ for $N=2$ and $A \approx 3.1503, 3.6387$ for $N=3$) rather than the earlier $C^1$ bifurcations $A_S^{(N)*}$ and $A_K^{(N)*}$.
+\end{proof}
+
+% ==============================================================================
+\section{Symbolic and Numerical Verification Summary}
+\label{sec:S8}
+% ==============================================================================
+
+All theorems, algebraic inequalities, and explicit positive-rate Markov ring constructions were verified independently in Python (SymPy, NumPy, SciPy); the nine test suites pass with zero violations and confirm the exact thresholds and counterexamples summarized in Tables~S1--S2.
+
+\begin{table}[ht]
+\caption{Summary of independent symbolic and numerical verification checks.}
+\label{tab:checks}
+\begin{ruledtabular}
+\begin{tabular}{llp{6.2cm}}
+Check & Scope & Observed Outcome \\
+\colrule
+1. Hermitian Tilt & SymPy $N \in \{2,3,4,5\}$ & Zero residual on $\det(tI-L(z))$ and $-v^* H_\theta v$ \\
+2. Cumulants $T_2, T_3, T_4$ & SymPy series + float check & Exact symbolic match; $O(u^5)$ series error $< 10^{-13}$ \\
+3. Lemma~S2.1, KKT, Homotopy & SymPy $d \in \{2,\dots,6\}$ & Zero residual on $\beta_d$, IFT Jacobian, KKT, homotopy \\
+4. Envelope \& Concavity & SymPy $m \le 4$; FD $m \in \{2,3,4,5,8,12\}$ & Max rel.\ err.\ $\le 2.45 \times 10^{-7}$; $\max(T_4'' + 6(m-2)v) = -1.432 < 0$ \\
+5. Lower Bound \& Limits & $10{,}000$ rings ($N\in\{2..15\}$); $n^*=2,1$ & $0$ violations; $\min\Delta S = 5.92\times 10^{-7}$; cluster err $< 4\times 10^{-4}$ \\
+6. $N=2$ Upper Bounds & SymPy + $A \in \{3.5, 4.0, 5.0\}$ rings & Matches closed form $< 10^{-13}$; beats uniform envelope \\
+7. $N=3$ Upper Bounds & SymPy + explicit 3-state rings & Convexity exact; confirms $s(A/3), k(A/3)$ at $6\operatorname{arccosh}(1.10/1.14)$ \\
+8. General-$N$ Bifurcation & SymPy + $N\in\{2..8\}$ + $N\in\{4,5,6\}$ rings & Exact bifurcations; Jacobi--Doob rings match $S, K < 10^{-13}$ (discriminant $< 10^{-11}$) \\
+9. Upper Quasiconcavity & SymPy + $N\in\{4,5,6,8,12\}$ along $\widetilde{Z}_{N,h}$ & Band-edge ODE err $\le 5.75\times 10^{-10}$; $\max(D_1/\mathrm{rhs}) \le 0.7971 < 1$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Selected explicit positive-rate Markov rings exceeding the uniform-ring envelope $\max_{1 \le n \le N}$ (rates rounded to $6$ decimals; rounding shifts the $6$th decimal of the $N=3$ achieved values by $1$--$2\times 10^{-6}$).}
+\label{tab:counterexamples}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+$N$ & $A$ & Target & $k^+$ & $k^-$ & Achieved & Envelope $\max_{n \le N}$ \\
+\colrule
+$2$ & $3.5$ & $S_{\max}$ & $(54.896735,\, 5.754603)$ & $(9.539622,\, 1.000000)$ & $4.096563$ & $4.075857$ \\
+$2$ & $3.5$ & $K_{\max}$ & $(24.454438,\, 5.754603)$ & $(4.249544,\, 1.000000)$ & $26.768260$ & $26.205419$ \\
+$3$ & $3.6$ & $S_{\max}$ & $(6.733889,\, 1.528692,\, 3.328889)$ & $(0.841181,\, 3.705401,\, 0.300401)$ & $4.140048$ & $4.101808$ \\
+$3$ & $4.0$ & $K_{\max}$ & $(6.223280,\, 1.685858,\, 3.531819)$ & $(0.805806,\, 2.974602,\, 0.283140)$ & $28.155880$ & $27.533890$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+% ==============================================================================
+\section{Continuum \texorpdfstring{$N \to \infty$}{N -> infinity} Elliptic Envelope and Asymptotics}
+\label{sec:S9}
+% ==============================================================================
+
+\begin{theorem}[Continuum 1-Gap Elliptic Parametrization]
+Define $S_{\max}^{(\infty)}(A) := \lim_{N \to \infty} S_{\max}^{(N)}(A)$ and $K_{\max}^{(\infty)}(A) := \lim_{N \to \infty} K_{\max}^{(N)}(A)$ (existing monotonically by Theorem~S10(3)), and set $A_S^{(\infty)*} := 2\pi/\sqrt{3}$ and $A_K^{(\infty)*} := 2\pi/5^{1/4}$.
+\begin{enumerate}
+\item For $0 < A \le A_S^{(\infty)*}$, $S_{\max}^{(\infty)}(A) = 3\sqrt{2}$. For $A > A_S^{(\infty)*}$, the $N \to \infty$ limiting 1-gap Pell--Zolotarev curve is parametrized over $r \in (0, 1)$ by $w_1 = (r/(1+r))^2$, $w_2 = r^2$, $w_3 = 1$, $k^2 = (w_3 - w_2)/(w_3 - w_1) = (1-r)(1+r)^3/(1+2r)$, and $\phi_0 = \arcsin(1/(1+r))$, with
+\begin{equation}
+\rho = w_1 + (w_3 - w_1)\frac{E(k)}{K(k)}, \qquad \lambda = \frac{\rho K(k)}{\sqrt{w_1 w_2 w_3(w_3 - w_1)}},
+\end{equation}
+\begin{equation}
+A_S(r) = 4\!\left[E(k)F(\phi_0, k) - K(k)E(\phi_0, k) + \frac{K(k)}{\sqrt{1+2r}}\right], \qquad S(r) = \frac{\sqrt{A_S(r)}\,P_1}{\sqrt{v}},
+\end{equation}
+where $x_i = (\lambda w_i)^{-1}$, $P_j = \sum_{i=1}^3 x_i^j$, $\xi = (\lambda\rho)^{-1}$, and $v = \frac{1}{2}(P_1 - 2\xi)$.
+\item For $0 < A \le A_K^{(\infty)*}$, $K_{\max}^{(\infty)}(A) = 30$. For $A > A_K^{(\infty)*}$, the limiting 1-gap curve is parametrized over $s \in (\varphi^{-1}, 1)$ ($\varphi^{-1} = (\sqrt{5}-1)/2$) by $\Delta = (s^2+s-1)/s$, $a,b = \frac{1}{2}(s\pm\sqrt{\Delta})$, $w_1 = b$, $w_2 = b/a$, $w_3 = 1$, $k^2 = (a-b)/(a(1-b))$, and $\phi_0 = \arcsin\sqrt{a}$, with
+\begin{equation}
+A_K(s) = 4\!\left[E(k)F(\phi_0, k) - K(k)E(\phi_0, k) + K(k)\sqrt{\frac{a}{1-b}}\right], \qquad K(s) = \frac{3}{4}A_K(s)\frac{P_1^2 + 2P_2}{v}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $A < A_S^{(\infty)*}$, monotonicity $A_S^{(N)*} \uparrow A_S^{(\infty)*}$ (Theorem~S8) implies $A \le A_S^{(N)*}$ for all large $N$, so $S_{\max}^{(\infty)}(A) = \lim_{N\to\infty} s(A/N) = 3\sqrt{2}$, and similarly $K_{\max}^{(\infty)}(A) = 30$ for $A < A_K^{(\infty)*}$. Above threshold, normalizing $\widetilde{Z}_{N,h}'(0) = \sinh(A/2)$, Theorem~S8(3) yields
+\begin{equation*}
+N^2\bigl(\widetilde{Z}_{N,h}(t)^2 - 1\bigr)(t - \rho_1)^2 = \prod_{i=1}^4 (t - e_i)\,\widetilde{Z}_{N,h}'(t)^2
+\end{equation*}
+with $x_4 = -1/e_4 = \xi^2/(N^2 x_1 x_2 x_3)$. Setting $t = -\lambda w$, $e_i = -\lambda w_i$ ($0 < w_1 < w_2 < w_3 = 1$), $\rho_1 = -\lambda\rho$ ($\rho \in (w_2, 1)$), and $w_4 = N^2\rho^2/(\lambda^2 w_1 w_2)$ gives $C = N/\sqrt{w_4} = \lambda\sqrt{w_1 w_2}/\rho$ and exact finite-$N$ integrals
+\begin{equation*}
+\int_{w_2}^1 \frac{w-\rho}{Q_N(w)}\,dw = 0, \qquad
+C\!\int_{w_1}^{w_2}\frac{\rho-w}{Q_N(w)}\,dw = \pi, \qquad
+C\!\int_1^{w_4}\frac{w-\rho}{Q_N(w)}\,dw = (N-1)\pi, \qquad
+A = 2C\!\int_0^{w_1}\frac{\rho-w}{Q_N(w)}\,dw,
+\end{equation*}
+where $Q_N(w) = \bigl[\prod_{i=1}^3|w-w_i|(1-w/w_4)\bigr]^{1/2}$.
+
+\emph{Strict monotonicity.} For $m = k^2 \in (0,1)$, the involution $\sin\psi = \cos\theta/\sqrt{g(\theta)}$ ($g(\theta) = 1-m\sin^2\theta$) satisfies $g(\theta)g(\psi) = 1-m$ and $d\psi/\sqrt{g(\psi)} = -d\theta/\sqrt{g(\theta)}$, giving $E(k) = (1-m)\int_0^{\pi/2} g(\theta)^{-3/2}\,d\theta$. Strict Cauchy--Schwarz on $K(k) = \int_0^{\pi/2} g(\theta)^{1/4}g(\theta)^{-3/4}\,d\theta$ yields $E(k)/K(k) > \sqrt{1-m}$. Differentiating the limiting elliptic formulas gives
+\begin{equation}
+\frac{dA_S}{dr} = -\frac{4(r^2+r+1)}{r(1-r)(r+1)(r+2)\sqrt{2r+1}}\!\left[E(k) - \frac{r^2(r+2)}{r^2+r+1}K(k)\right] < 0,
+\end{equation}
+\begin{equation}
+\frac{dA_K}{ds} = \frac{\sqrt{a(1-b)}\,D_E}{2(1-a)(1-b)(a-b)^2 s^2}\!\left[E(k) - \frac{(1-a)s(1-s)(s+3)}{a D_E}K(k)\right] > 0,
+\end{equation}
+where $D_E = s^3+4s^2-3s+2 = s(s^2+s-1)+3(s-\frac{1}{3})^2+\frac{5}{3} > 0$, because $(1-m) - [\frac{r^2(r+2)}{r^2+r+1}]^2 = \frac{r^3(1-r)^2(1+r)^2(r+2)}{(1+2r)(r^2+r+1)^2} > 0$ on $(0,1)$ and $(1-m) - [\frac{(1-a)s(1-s)(s+3)}{a D_E}]^2 = \frac{(1-a)(s-1)^2(s^2+s-1)[(2s^2+1)(s^2+s-1)+5s^3]}{s a^2(1-b)D_E^2} > 0$ on $(\varphi^{-1},1)$ (algebraic inequalities certified in Lean~4).
+
+\emph{Non-degeneracy and limit exchange ($A \ge A^{(\infty)*}$).} For any fixed $A \ge A^{(\infty)*}$, since $A^{(N)*} < A^{(\infty)*} \le A$, the unique finite-$N$ maximizer lies on $\widetilde{Z}_{N,h}$. Along any convergent subsequence $(w_1^{(N)}, w_2^{(N)}, \rho^{(N)}, w_4^{(N)}) \to (w_1^*, w_2^*, \rho^*, w_4^*)$ with $0 \le w_1^* \le w_2^* \le \rho^* \le 1 \le w_4^* \le \infty$:
+(A)~If $w_2^* = 0$, then $x_4/x_1 = w_1/w_4 \le w_1 \to 0$ and $x_3/x_1 = w_1 \to 0$, so optimality forces $w_2/w_1 \to 1^+$; bounding $\rho - w \ge \rho - w_1$ on $[0, w_1]$ and $\rho - w \le \rho - w_1$ on $[w_1, w_2]$ gives $A/(2\pi) \ge \sqrt{(1-w_2)(1-w_2/w_4)}\,\frac{2}{\pi}\operatorname{arsinh}\sqrt{w_1/(w_2-w_1)} \to +\infty$, contradiction.
+(B)~Normalize the finite-$N$ optimality conditions by $x_1$, setting $u_k := x_k/x_1 = w_1/w_k$ ($u_1 = 1, u_2 = w_1/w_2, u_3 = w_1, u_4 = w_1/w_4 \le w_1$). If $w_1^* = 0$ and $w_2^* > 0$, then $u_2, u_3, u_4 \to 0$, so $(1+u_2+u_3+u_4)^2 = 2(1+u_2^2+u_3^2+u_4^2)$ (resp.\ $(1+u_2+u_3+u_4)^3 = 4(1+u_2^3+u_3^3+u_4^3)$) passes to $1 = 2$ (resp.\ $1 = 4$), a contradiction; hence $w_1^* > 0$. If $w_1^* = w_2^* > 0$, then $u_2 \to 1$ and $u_3 \to w_1^* > 0$, contradicting the finite-$N$ Step~A inequality $x_1 > x_2 + x_3 + x_4$ (i.e.\ $1 > u_2 + u_3 + u_4$), whose limit gives $1 \ge 1 + w_1^* > 1$. Hence $0 < w_1^* < w_2^*$.
+(C)~If $w_4^* < \infty$, dividing the second-band integral by $N$ and setting $w = 1 + (w_4-1)\sin^2\theta$ yields $\int_0^{\pi/2}\frac{2(w-\rho)}{\sqrt{(w-w_1)(w-w_2)}}\,d\theta = \frac{N-1}{N}\pi \to \pi$; since $0 < \frac{w-\rho}{\sqrt{(w-w_1)(w-w_2)}} \le \sqrt{\frac{w_4-w_2}{w_4-w_1}} < 1$ (and tends to $0$ when $w_2^* = w_4^* = 1$), Dominated Convergence yields a limit $< \pi$, contradiction. Hence $w_4^{(N)} \to \infty$.
+(D)~If $w_2^* = 1$, then $\rho^{(N)} \to 1^-$ and optimality gives $w_1^* = 1/4$ (skewness) or $(\sqrt{5}-1)/4$ (kurtosis). Dominated Convergence on $[0, w_1]$ gives $\int_0^{w_1}\frac{\rho-w}{Q_N}\,dw \to 2\sqrt{w_1^*}$; on $[w_1, w_2]$, writing $\rho - w = (w_2-w) + (\rho-w_2)$ gives $2\sqrt{1-w_1^*} + o(1) + O((1-w_2)\operatorname{arsinh}((1-w_2)^{-1/2})) \to 2\sqrt{1-w_1^*}$. Thus $A/(2\pi) \to \sqrt{w_1^*/(1-w_1^*)}$, yielding $A = A_S^{(\infty)*}$ (resp.\ $A_K^{(\infty)*}$) and limit values $3\sqrt{2}$ (resp.\ $30$).
+
+At $A = A^{(\infty)*}$, strict monotonicity rules out $w_2^* < 1$, proving $S_{\max}^{(\infty)}(A_S^{(\infty)*}) = 3\sqrt{2}$ and $K_{\max}^{(\infty)}(A_K^{(\infty)*}) = 30$. For every $A > A^{(\infty)*}$, every subsequential limit satisfies $0 < w_1^* < w_2^* < 1$ and $w_4^{(N)} \to \infty$, obeying the continuum ODE
+\begin{equation}
+C^2(\widetilde{Z}^2 - 1)(w - \rho)^2 = -(w - w_1)(w - w_2)(w - w_3)\!\left(\frac{d\widetilde{Z}}{dw}\right)^2, \qquad C = \frac{\lambda\sqrt{w_1 w_2 w_3}}{\rho}.
+\end{equation}
+Evaluating the three limiting integrals by the substitutions $w = w_3 - (w_3-w_2)\sin^2\theta$ on $[w_2, w_3]$, $w = w_1 + (w_2-w_1)\sin^2\theta$ (with Legendre's relation $E K' + K E' - K K' = \pi/2$) on $[w_1, w_2]$, and $\sin^2\phi = (w_1-w)/(w_2-w)$ on $[0, w_1]$, and imposing the limiting optimality conditions $P_1^2 = 2P_2$ (yielding $w_1 = (r/(1+r))^2, w_2 = r^2$ for unique $r \in (0,1)$) and $P_1^3 = 4P_3$ (yielding $w_1 = b, w_2 = b/a$ for unique $s \in (\varphi^{-1}, 1)$) produces Parts~(1)--(2); strict monotonicity ensures uniqueness of the subsequential limit.
+\end{proof}
+
+\begin{theorem}[Exact Onset, Exponential Large-$A$ Excess, and Monotonicity]
+\begin{enumerate}
+\item As $\Delta A = A - A^{(\infty)*} \downarrow 0$ along the curves of Theorem~S9,
+\begin{equation}
+S(A) = 3\sqrt{2} + \frac{81\sqrt{2}}{32\pi^2}(\Delta A)^2 + O\!\left((\Delta A)^3\right), \qquad K(A) = 30 + \frac{30(3\sqrt{5}-5)}{\pi^2}(\Delta A)^2 + O\!\left((\Delta A)^3\right).
+\end{equation}
+\item For $A \ge A^{(2)*}$, with $S_{\max}^{(2)}(A) = 2\sqrt{A}\coth^{3/2}(A/2)$ and $K_{\max}^{(2)}(A) = 3A(4c^4-3c^2+1)/c$, as $A \to \infty$,
+\begin{equation}
+\begin{aligned}
+S(A) - S_{\max}^{(2)}(A) &= 18\sqrt{A}(A-1)e^{-2A} + O\!\left(A^{3/2}e^{-5A/2}\right), \\
+K(A) - K_{\max}^{(2)}(A) &= 96A(3A-3-2\ln 2)e^{-2A} + O\!\left(A^2 e^{-5A/2}\right).
+\end{aligned}
+\label{eq:S_largeA_excess}
+\end{equation}
+\item For all $N \ge 2$ and $A > 0$, $S_{\max}^{(N)}(A) \le S_{\max}^{(N+1)}(A)$ and $K_{\max}^{(N)}(A) \le K_{\max}^{(N+1)}(A)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textit{(1)} Exact truncated power-series arithmetic to order~$4$ over $\mathbb{Q}$ (for $S$, $\varepsilon = 1 - r$) and $\mathbb{Q}(\sqrt{5})$ (for $K$, $t = \sqrt{\Delta}$) yields $A_S(1-\varepsilon)/(\sqrt{3}\pi/2) = \frac{4}{3} + \frac{2}{9}\varepsilon^2 + \frac{2}{9}\varepsilon^3 + \frac{31}{162}\varepsilon^4 + O(\varepsilon^5)$, $S(1-\varepsilon)^2 = 18 + \frac{9}{8}\varepsilon^4 + O(\varepsilon^5)$, and $K(t) = 30 + 15t^4 + O(t^5)$ with zero residual. By the exact involutions exchanging $w_2 \leftrightarrow w_3$ ($r \mapsto 1/r$, i.e.\ $u = (1-r)/\sqrt{r} \mapsto -u$ for $S$, and $t \mapsto -t$ for $K$), both $(A_S, S)$ and $(A_K, K)$ are even analytic functions of $u$ and $t$, respectively; hence all half-integer powers of $\Delta A$ vanish identically, giving $O((\Delta A)^3)$ remainders and the exact curvature constants.
+
+\textit{(2)} Apply Legendre's addition formulas $F(\phi_0, k) + F(\alpha, k) = K(k)$ and $E(\phi_0, k) + E(\alpha, k) = E(k) + k^2\sin\phi_0\sin\alpha$ with $\sin\alpha = \cos\phi_0/\sqrt{1 - k^2\sin^2\phi_0}$. For skewness ($r \to 0^+$, $L := \ln(2/r)$), $k'^2 = r^3(2+r)/(1+2r)$ and $\cos\alpha = r/(1+r)$ yield $A_S(r) = 2L + r + (3L - \frac{5}{4})r^2 + O(r^3 L)$, so $e^{-A_S} = \frac{r^2}{4}\exp(-r - (3L-\frac{5}{4})r^2 + O(r^3 L))$. Expanding both $S(r)/\sqrt{A_S}$ and $2\coth^{3/2}(A_S/2)$ to $O(r^4)$ cancels $r^0\text{--}r^3$ identically ($[2, 0, \frac{3}{2}, -\frac{3}{2}]$) and leaves $[(\frac{33}{16} - \frac{9}{4}L) - (\frac{51}{16} - \frac{9}{2}L)]r^4 + O(r^5 L) = \frac{9}{8}(2L-1)r^4 + O(r^5 L) = 18(A_S-1)e^{-2A_S} + O(A_S e^{-5A_S/2})$, so multiplying by $\sqrt{A_S}$ yields Eq.~\eqref{eq:S_largeA_excess}. For kurtosis ($\delta := 1 - s \to 0^+$, $L_K := \ln(2/\delta)$), $k'^2 \sim \frac{1}{2}\delta^3$ and $\cos\alpha = \sqrt{b}$ yield $A_K(s) = 2L_K + 2\ln 2 - 2\delta + (\frac{3}{2}L_K + \ln 2 - \frac{21}{8})\delta^2 + O(\delta^3 L_K)$; expanding $K(s)/A_K$ and $3(4c^4 - 3c^2 + 1)/c$ to $O(\delta^4)$ cancels $\delta^0\text{--}\delta^3$ and leaves $\frac{3}{8}(6L_K + 4\ln 2 - 3)\delta^4 = 96(3A_K - 3 - 2\ln 2)e^{-2A_K} + O(A_K e^{-5A_K/2})$. (100-digit audits indicate the $e^{-5A/2}$ term cancels, leaving $O(A^{5/2}e^{-3A})$ and $O(A^3 e^{-3A})$.)
+
+\textit{(3)} By fast-edge state merging (Theorem~S5), any $N$-state ring is a boundary limit of $(N+1)$-state rings of equal affinity $A$, so $S_{\max}^{(N)}(A) \le S_{\max}^{(N+1)}(A)$ and $K_{\max}^{(N)}(A) \le K_{\max}^{(N+1)}(A)$. (Numerically, the gaps scale as $\Theta(N^{-2})$; ruling out an $O(N^{-1})$ term analytically remains open.)
+\end{proof}
+
+% ==============================================================================
+\section{Branched and Multicyclic Breaking Mechanisms}
+\label{sec:S10}
+% ==============================================================================
+
+In this section, distinct from the band-gap amplitudes and characteristic-polynomial coefficients of Secs.~S1--S2, let $c_n := \lambda_{\mathrm{ent}}^{(n)}(0)$ ($n = 1,\dots,4$) denote the current cumulants of the entropy-tilted generator $L_{\mathrm{ent}}(z)_{ji} = W_{ji}(W_{ji}/W_{ij})^z$ on bidirectional positive-rate edges $j \neq i$ (with zero edges remaining zero and the diagonal unchanged), and let $g_2 := c_2/c_1$, $g_3 := (3c_2^2 - c_1 c_3)/c_1^2$, and $g_4 := (15c_2^3 - 10c_1 c_2 c_3 + c_1^2 c_4)/c_1^3$ denote the corresponding threshold-scaled FPT cumulants ($S_{\mathrm{FPT}} = g_3/g_2^{3/2}$, $K_{\mathrm{FPT}} = g_4/g_2^2$).
+
+\textit{Remark (necessary unicyclic joint constraint $K_{\mathrm{FPT}} \ge S_{\mathrm{FPT}}^2$).} On any ergodic unicyclic ring with $A > 0$, the single-step advance Laplace transform $h_r(s) = u_r/[u_r + s + v_r(1 - h_{r-1}(s))]$ (Theorem~S14) satisfies $-\frac{d}{ds}\ln h_r(s) = \frac{1}{u_r}h_r(s)\bigl(1 + v_r[-h'_{r-1}(s)]\bigr)$. Because both $h_r(s)$ and $1 + v_r[-h'_{r-1}(s)]$ are Laplace transforms of nonnegative measures on $[0,\infty)$, their product scaled by $1/u_r$ is the Laplace transform of a nonnegative representing measure $\mu_r$ for $-\frac{d}{ds}\ln h_r(s)$ on $[0,\infty)$. Summing over a full cycle gives $\kappa_n^{\mathrm{cyc}} = \int_0^\infty t^{n-1}\,d\mu_{\mathrm{cyc}}(t)$ ($\mu_{\mathrm{cyc}} = \sum_{r=0}^{N-1}\mu_r \ge 0$), so Cauchy--Schwarz yields $(\kappa_3^{\mathrm{cyc}})^2 \le \kappa_2^{\mathrm{cyc}}\kappa_4^{\mathrm{cyc}}$, i.e., $K_{\mathrm{FPT}} \ge S_{\mathrm{FPT}}^2$. Together with Theorems~S4--S5, the region $S_{\mathrm{FPT}} \ge S_{\mathrm{uni}}^{\min},\; K_{\mathrm{FPT}} \ge \max(K_{\mathrm{uni}}^{\min}, S_{\mathrm{FPT}}^2)$ forms an outer bounding region for all unicyclic rings (not claimed to be exact).
+
+\begin{theorem}[Branched Reversible Trap Blowup (Betti Number~$1$)]
+Attach a single reversible trap ($k_{\mathrm{in}} = \rho\gamma$, $k_{\mathrm{out}} = \gamma$) to site~$0$ of a uniform $N_{\mathrm{ring}}$-state cycle ($k^\pm = e^{\pm A/(2N_{\mathrm{ring}})}$, $N_{\mathrm{ring}} \ge 2$, bare NESS occupancy $\pi_0 = 1/N_{\mathrm{ring}}$, $f_1 = \frac{2A}{N_{\mathrm{ring}}}\sinh\frac{A}{2N_{\mathrm{ring}}}$). Set $r := \rho_{\mathrm{eff}} = \rho/N_{\mathrm{ring}}$. Then:
+\begin{enumerate}
+\item Under the single-edge cycle-counting tilt $z$, $\det(tI - L_{\mathrm{cyc}}(z)) - \det(tI - L_{\mathrm{cyc}}(0)) = -(t+\gamma)[\Gamma^+(e^z-1) + \Gamma^-(e^{-z}-1)]$.
+\item As $\gamma \to 0^+$ at fixed $\rho > 0$, $\gamma g_2 \to \frac{2rf_1}{(1+r)^2}$, $\gamma^2 g_3 \to \frac{6rf_1^2}{(1+r)^3}$, $\gamma^3 g_4 \to \frac{24rf_1^3}{(1+r)^4}$, whence $\sqrt{\gamma}\,S_{\mathrm{FPT}} \to \frac{3}{\sqrt{2}}\sqrt{f_1/r}$ and $\gamma\,K_{\mathrm{FPT}} \to \frac{6f_1}{r}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows by cofactor expansion along the trap row/column (which carries no cycle tilt). For Part~(2), conjugate out the trap-edge entropy tilt via $D = \mathrm{diag}(1,\dots,1,\rho^{-z_{\mathrm{ent}}})$. By the Schur complement and matrix-determinant lemma, $\det(\lambda I - L_{\mathrm{ent}}(z_{\mathrm{ent}})) = (\lambda+\gamma)\det(\lambda I - L_{\mathrm{ring}}(z_{\mathrm{ent}}))\bigl[1 + \frac{\lambda\rho\gamma}{\lambda+\gamma}\bigl(\frac{v_{R,0}(z_{\mathrm{ent}})v_{L,0}(z_{\mathrm{ent}})}{\lambda - f(z_{\mathrm{ent}})} + r_\perp(\lambda,z_{\mathrm{ent}})\bigr)\bigr] = 0$, with $v_{R,0}(0)v_{L,0}(0) = \pi_0 = 1/N_{\mathrm{ring}}$ and $r_\perp$ analytic near $(0,0)$. Rescaling $\lambda = \gamma\tilde{\lambda}$, $z_{\mathrm{ent}} = \gamma\tilde{z}$ and letting $\gamma \to 0^+$ yields the exact limiting quadratic $(\tilde{\lambda}+1)(\tilde{\lambda}-f_1\tilde{z}) + r\tilde{\lambda} = 0$, whose series expansion gives the stated limits for $\gamma^k g_{k+1}$, $S_{\mathrm{FPT}}$, and $K_{\mathrm{FPT}}$.
+\end{proof}
+
+\begin{theorem}[Equal-Affinity $\Theta$ Graph Floor Violations]
+Consider the four-state $\Theta$ graph with states $\{0,1,2,3\}$, return edge $(2,0)$ (rates $u_r, w_r$, cycle-counting tilt $e^{\pm z}$), and parallel branches $0\leftrightarrow 1\leftrightarrow 2$ ($\Gamma_1^+ = u_{01}u_{12}u_r, \Gamma_1^- = w_{01}w_{12}w_r$) and $0\leftrightarrow 3\leftrightarrow 2$ ($\Gamma_2^+ = u_{03}u_{32}u_r, \Gamma_2^- = w_{03}w_{32}w_r$) sharing equal affinity $\Gamma_1^+/\Gamma_1^- = \Gamma_2^+/\Gamma_2^- = e^A$.
+\begin{enumerate}
+\item With $D = \mathrm{diag}(1, \sqrt{u_{01}/w_{01}}, \sqrt{u_{01}u_{12}/(w_{01}w_{12})}, \sqrt{u_{03}/w_{03}})$, $H_\theta := D^{-1}L_{\mathrm{cyc}}(-A/2 + i\theta)D$ is Hermitian, while $\det(tI - L_{\mathrm{cyc}}(z)) - \det(tI - L_{\mathrm{cyc}}(0)) = -Q_{\mathrm{tot}}(t)[(e^z-1) + e^{-A}(e^{-z}-1)]$ with $Q_{\mathrm{tot}}(t) = \Gamma_1^+(t+w_{03}+u_{32}) + \Gamma_2^+(t+w_{01}+u_{12})$, giving a non-removable degree-1 pole whenever $w_{03}+u_{32} \neq w_{01}+u_{12}$ and $\gcd(\det(tI-L(0)), Q_{\mathrm{tot}}(t)) = 1$.
+\item Both universal unicyclic floors ($S_{\mathrm{uni}}^{\min} = 3.909729$, $K_{\mathrm{uni}}^{\min} = 25.091337$) are strictly violated by positive-rate equal-affinity $\Theta$ graphs.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) is verified symbolically with zero residual. For Part~(2), take the exact integer rates $(u_{01},w_{01})=(64,1)$, $(u_{12},w_{12})=(1,32)$, $(u_{03},w_{03})=(128,128)$, $(u_{32},w_{32})=(128,64)$, $(u_r,w_r)=(56,16)$, which satisfy $\Gamma_1^+/\Gamma_1^- = \Gamma_2^+/\Gamma_2^- = 7$ ($A = \ln 7$), $Q_{\mathrm{tot}}(t) = 3584(257t + 768)$, and $\gcd(P, Q_{\mathrm{tot}}) = 1$. Expanding $P(-q) - Q_{\mathrm{tot}}(-q)[(e^{-\Lambda(q)}-1) + \frac{1}{7}(e^{\Lambda(q)}-1)] = 0$ yields the exact rational cycle-time cumulants $k_1 = \frac{677}{576}$, $k_2 = \frac{633091}{248832}$, $k_3 = \frac{6331901063}{573308928}$, and $k_4 = \frac{38402323769569}{495338913792}$, giving $S_{\mathrm{FPT}} = 3.7963561009 < S_{\mathrm{uni}}^{\min}$ and $K_{\mathrm{FPT}} = 23.3054783695 < K_{\mathrm{uni}}^{\min}$.
+\end{proof}
+
+\begin{theorem}[Multi-Affinity Two-Channel Mixing and Linear Divergence]
+For the two-channel cumulants $c_1 = 1 + \frac{t}{a}y$, $c_2 = 2 + y$, $c_3 = aty$, $c_4 = a^2 y$ ($t = \tanh(a/2)$, $a > 0$, $y > 0$): (1)~the family is realized as the joint limit $A_1 \to 0^+$, $M \to \infty$ with $M A_1^2 \to \infty$ of finite-rate four-state $\Theta$ graphs under $y = \frac{1}{2}\varepsilon a^2(1 + e^{-a})$; (2)~the global asymptotic slopes over all $y > 0$ are
+\begin{equation}
+\lim_{a \to \infty} \frac{\inf_{y>0} S_{\mathrm{2ch}}(a,y)}{a} = -\frac{2}{3\sqrt{6}}, \qquad \lim_{a \to \infty} \frac{\inf_{y>0} K_{\mathrm{2ch}}(a,y)}{a} = -10 + 2\sqrt{15}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textit{(1)} Fast symmetric edges $2\leftrightarrow 0, 0\leftrightarrow 1, 0\leftrightarrow 3$ at rate $M$ equilibrate $\{0,1,2,3\}$ to uniform weight $\pi_0 = (1/4,1/4,1/4,1/4)^T$ with gap $M$. First-order perturbation gives $\lambda^{(1)}(z) = \frac{1}{4}[r_1 e^{A_1/2}(e^{zA_1}-1) + r_1 e^{-A_1/2}(e^{-zA_1}-1) + \varepsilon(e^{zA_2}-1) + \varepsilon e^{-A_2}(e^{-zA_2}-1)]$ ($r_1 = [A_1\sinh(A_1/2)]^{-1}$). Rescaling time by $2$ and taking $A_1 \to 0^+$ matches $(c_1,\dots,c_4)$ with $y = \frac{1}{2}\varepsilon a^2(1 + e^{-a})$; Splitting the state space into the uniform mode and its orthogonal fast subspace on a small complex disk $|z| \le \delta$, the off-diagonal blocks are $O(A_1^{-1})$ while the fast-block perturbation is $O(A_1^{-2})$ against spectral gap $M$; hence the Schur-complement error is uniformly $O(1/(M A_1^2))$ on $|z| \le \delta$, and Cauchy estimates ensure convergence of all four cumulants as $M A_1^2 \to \infty$. \textit{(2)} Upper bounds follow from $y = 4$ (for $S$) and $y = \alpha_K^* a$ with $\alpha_K^* = (1+\sqrt{15})/14$ (for $K$). For global lower bounds over all $y > 0$: $S/a > -\sqrt{1+y/a}\,y/(2+y)^{3/2}$ is $\ge -\frac{2}{3\sqrt{6}}(1+a^{-1/2})^{1/2}$ for $y \le a^{1/2}$ and $\ge -\sqrt{1/y+1/a} = O(a^{-1/4})$ for $y > a^{1/2}$. For kurtosis, setting $u = (2+y)/a > 0$ and $r = (y/a)/u \in (0,1)$ gives $K/a > \frac{15u}{1+u} + tr^2 - (10t - 1/u)r$, whose minimum over $r \in [0,1]$ is $> 0$ for $u \le (10t)^{-1}$, $> -t > -1$ for $(10t)^{-1} < u < (8t)^{-1}$, and equals $\frac{15u}{1+u} - 9t + \frac{1}{u} \ge \frac{6u^2-8u+1}{u(1+u)} \ge -10 + 2\sqrt{15}$ (since $t < 1$) for $u \ge (8t)^{-1}$.
+\end{proof}
+
+% ==============================================================================
+\section{Conditional Finite-Threshold Cancellation}
+\label{sec:S11}
+% ==============================================================================
+
+\begin{theorem}[Lifted-Chain Finite-Threshold Bias]
+On an ergodic unicyclic $N$-state ring with $A > 0$, cycle potential $\phi_r = \sum_{j=0}^{r-1}\ln(k_j^+/k_j^-)$ ($\phi_0 = 0$), and initial distribution $\pi_{\mathrm{init}}$, define the exact backward-crossing barrier
+\begin{equation}
+S_{\mathrm{back}}(\pi_{\mathrm{init}}) := \max_{i:\pi_{\mathrm{init}}(i)>0} \max_{m \le i} \Delta S(i \to m) = \max\!\left(0,\, \max_{i:\pi_{\mathrm{init}}(i)>0} \max\!\left(\max_{0\le r<i}(\phi_r - \phi_i),\; \max_{i\le r<N}(\phi_r - \phi_i - A)\right)\right) \le \mathrm{osc}(\phi).
+\end{equation}
+If $S_{\mathrm{th}} > S_{\mathrm{back}}(\pi_{\mathrm{init}})$, then with $u_r = k_r^+$, $v_r = k_{(r-1)\bmod N}^-$, single-step Laplace transform $h_r(s) = \mathbb{E}[e^{-s\eta_r}]$ solving $(u_r+v_r+s)h_r(s) = u_r + v_r h_{r-1}(s)h_r(s)$, and hitting lift site $m_i(S_{\mathrm{th}}) = \min\{m > i : qA + \phi_r - \phi_i \ge S_{\mathrm{th}}\}$ ($m = qN + r$), the exact finite-threshold population cumulants $K_j(S_{\mathrm{th}})$ follow by adding $\kappa_r^{(s)}$ along $i \to m_i(S_{\mathrm{th}})$ and applying the law of total cumulants under $\pi_{\mathrm{init}}$. Letting $\delta_j(S_{\mathrm{th}}) := K_j(S_{\mathrm{th}}) - (S_{\mathrm{th}}/A)\kappa_j^{\mathrm{cyc}}$ (bounded and $A$-periodic on $(S_{\mathrm{back}},\infty)$ by Theorem~S15), $S_{\mathrm{fin}}(S_{\mathrm{th}}) = S_\infty[1 + \frac{A}{S_{\mathrm{th}}}(\frac{\delta_3}{\kappa_3^{\mathrm{cyc}}} - \frac{3\delta_2}{2\kappa_2^{\mathrm{cyc}}})] + O(A^2/S_{\mathrm{th}}^2)$ and $K_{\mathrm{fin}}(S_{\mathrm{th}}) = K_\infty[1 + \frac{A}{S_{\mathrm{th}}}(\frac{\delta_4}{\kappa_4^{\mathrm{cyc}}} - \frac{2\delta_2}{\kappa_2^{\mathrm{cyc}}})] + O(A^2/S_{\mathrm{th}}^2)$.
+\end{theorem}
+
+\begin{proof}
+On the universal cover $\mathbb{Z}$, $\Delta S(i \to qN+r) = qA + \phi_r - \phi_i$ is path-independent. The condition $S_{\mathrm{th}} > S_{\mathrm{back}} \ge 0$ excludes backward crossings at all $m \le i$, and nearest-neighbor transitions force the first crossing to occur at the unique site $m_i(S_{\mathrm{th}}) > i$ even for non-monotone $\phi_r$. Independence of $\eta_r$ by the strong Markov property yields the exact conditional and mixture cumulants, and expanding in $A/S_{\mathrm{th}}$ gives the $O(A/S_{\mathrm{th}})$ expansion.
+\end{proof}
+
+\begin{theorem}[Conditional Zero-Bias Population Cumulant Cancellation]
+Under the hypotheses of Theorem~S14 ($A > 0$, $S_1 > S_{\mathrm{back}}(\pi_{\mathrm{init}})$), let $S_2 = S_1 + mA$ ($m \in \mathbb{N}$). Then the exact population differential cumulants satisfy $\Delta K_j := K_j(S_2) - K_j(S_1) = m\kappa_j^{\mathrm{cyc}}$ for all $j \ge 1$, independently of $S_1$ and $\pi_{\mathrm{init}}$, so $\sqrt{mA}\,\Delta K_3/(\Delta K_2)^{3/2} = S_\infty$ and $mA\,\Delta K_4/(\Delta K_2)^2 = K_\infty$ exactly.
+\end{theorem}
+
+\begin{proof}
+Because $S_1 > S_{\mathrm{back}} \ge 0$, no site $k' \in (i - mN, i]$ satisfies $\Delta S(i \to k') \ge S_1$, hence $m_i(S_2) = m_i(S_1) + mN$ for every $i$ with $\pi_{\mathrm{init}}(i) > 0$. Writing $r_i = m_i(S_1)\bmod N$, the additional passage time $T_m^{\mathrm{cyc}} = \sum_{l=0}^{m-1}\sum_{t=0}^{N-1}\eta_{(r_i+t)\bmod N}$ is independent of $T(S_1)$ and its distribution is independent of $r_i$ (hence of $i$) by cyclic invariance of the full-cycle sum. Additivity of cumulants and the law of total cumulants yield $K_j(S_2) = K_j(S_1) + m\kappa_j^{\mathrm{cyc}}$. (Finite-sample nonlinear ratio estimators retain standard $O(1/N_{\mathrm{traj}})$ sampling bias.)
+\end{proof}
+
+\begin{corollary}[Single-Edge Observables on General Finite Networks]
+On any finite-state ergodic CTMC with an observable counting net crossings of a single directed edge $(u \to v)$ carrying reward $A_{\mathrm{obs}} > 0$ and strictly positive steady-state net current $J_{u\to v} = \pi_u k_{u\to v} - \pi_v k_{v\to u} > 0$ (excluding cut-edges/bridges where $J_{u\to v} = 0$, ensuring almost-surely finite hitting times and exponential return-time tails so all cumulants exist), every first crossing of $S_1 = n_1 A_{\mathrm{obs}}$ and $S_2 = n_2 A_{\mathrm{obs}}$ ($n_2 > n_1 \ge 1$) lands deterministically at $v$. By the strong Markov property, $K_j(S_2) - K_j(S_1) = (n_2 - n_1)\kappa_j^{\mathrm{cyc}}$ identically for all $j \ge 1$ and any $\pi_{\mathrm{init}}$.
+\end{corollary}
+
+% ==============================================================================
+\section{Synthetic Benchmarks and Extension Verification}
+\label{sec:S12}
+% ==============================================================================
+
+All benchmarks use synthetic CTMC simulations ($N_{\mathrm{traj}} = 20{,}000$, seed~2026) and exact sparse lifted-chain joint moments up to order~$8$; no real experimental data are used. For the synthetic F1-ATPase single-edge 120$^\circ$ step model ($A = 14$, $S_1 = 2A$, $S_2 = 6A$), Corollary~S1 guarantees exact population cancellation even with the branched ADP-inhibited trap ($S_\infty = 26.9008$, raw $14.7976$, diff $26.0117 \pm 0.8835$; $K_\infty = 990.0991$, raw $304.8527$, diff $857.4997 \pm 90.2750$). For the synthetic Kinesin-1 four-state two-cycle model ($A_1 = 4, A_2 = 18, M = 20, \varepsilon = 0.015$) measuring microscopic medium entropy production, Theorem~S15 does not apply: at $(25, 65)$, exact lifted-chain population values are $S_{\mathrm{pop}} = 3.554052$ (vs.\ $S_\infty = 3.427642$) and $K_{\mathrm{pop}} = 15.246364$ (vs.\ $K_\infty = 18.273303$), giving comparable Wald 95\%-power sample sizes $N_{95}(S) \approx 109{,}735$ and $N_{95}(K) \approx 103{,}432$ (refuting any universal sample-size advantage of skewness over kurtosis). Across $(S_1, S_1+36)$ with $S_1 \in \{24, 36, 54, 72, 108, 144\}$, exact cancellation fails at moderate thresholds, with non-monotonic finite-threshold residual bias reaching $0.3575$ in $|S_{\mathrm{pop}} - S_\infty|$ and $4.1538$ in $|K_{\mathrm{pop}} - K_\infty|$; the high-precision numerical mean-shifted forward-level renewal solution (\texttt{kinesin\_long\_threshold\_renewal} in \texttt{src/extensions/finite\_threshold\_inference.py}, verified invariant across negative cutoffs $L_{\mathrm{neg}}\in\{32,64,96\}$ to $|\delta S|<2\times 10^{-12}$, $|\delta K|<4\times 10^{-10}$ and cross-checked against the lifted chain on odd thresholds $(25,65),(37,77)$ in check~E9) shows this bias decays back toward zero at larger thresholds: $(S_{\mathrm{pop}}, K_{\mathrm{pop}}) = (3.498107, 19.555124)$ at $S_1 = 288$, $(3.430491, 18.472752)$ at $S_1 = 576$, $(3.427642, 18.273392)$ at $S_1 = 1152$, and $(3.427642, 18.273303)$ at $S_1 = 2304$.
+
+\textit{Unknown-affinity hazard for differential estimators.} Theorem~S15 requires matching $\Delta S = mA$ ($m \in \mathbb{N}$). On a uniform three-state ring with $A = 6.9$ ($k^\pm = e^{\pm 1.15}$, $S_\infty = 3.909729$, $K_\infty = 25.261213$), evaluating the differential estimator at non-commensurate pairs $(25, 65)$ and $(36, 72)$ yields $(S_{\mathrm{diff}}, K_{\mathrm{diff}}) = (3.843054, 24.406969)$ and $(3.866999, 24.712056)$, respectively, both strictly below the unicyclic floors $(3.909729, 25.091337)$; commensurate pairs $(25, 66.4)$ ($6A$) and $(36, 70.5)$ ($5A$) recover $(S_\infty, K_\infty)$ identically (check~E8). Accordingly, the Kinesin-1 Wald $N_{95}$ values above measure one-sided detection power for that fixed model relative to the asymptotic unicyclic floors, not a composite test over unknown-affinity unicyclic nulls.
+
+\begin{table}[ht]
+\caption{Summary of extension verification checks E1--E9 (all passed in $128.8\,\mathrm{s}$, zero warnings; see \texttt{tests/verify\_extensions.py}).}
+\label{tab:ext_checks}
+\begin{ruledtabular}
+\begin{tabular}{llp{6.5cm}}
+Check & Scope & Observed Outcome \\
+\colrule
+E1. Elliptic Identities & Quadrature + $dA/dr, dA/ds$ & $\max\text{err}_S = 2.40\times 10^{-14}$, $\max\text{err}_K = 3.55\times 10^{-15}$, $dA$ rel.\ $(3.05\times 10^{-8}, 1.37\times 10^{-9})$ \\
+E2. Onset \& Large-$A$ & $\mathbb{Q}$, $\mathbb{Q}(\sqrt{5})$ + 100-digit mpmath & Zero residual; $c_S$ err $1.61\times 10^{-21}$, $c_K$ err $2.65\times 10^{-29}$; $A=36$ rel.\ err.\ $< 10^{-13}$ \\
+E3. Finite-$N$ \& 1-Gap & $N \le 16$, Jacobi $N=8$, FP $N=40$ & $A=6,N=16$: $(4.936835, 36.771278)$; Jacobi err $8.88\times 10^{-16}$; FP40 gap $1.37\times 10^{-4}$ \\
+E4. Branched Trap & Symbolic + $\gamma \downarrow 10^{-4}$ + guard & Exact limits verified; $\gamma=10^{-4}$ rel.\ err.\ $(2.26\times 10^{-3}, 3.15\times 10^{-3})$; $N_{\mathrm{ring}}=2$ rejected \\
+E5. Equal-$A$ $\Theta$ & Integer + 80-digit certified & $H_\theta$ Hermitian; $e^A=7$: $(3.79636, 23.30548)$; $\mathrm{cond}(G) \le 4.33\times 10^5$, all violate floors \\
+E6. Multi-$A$ Mixing & 2-ch., $\Theta$, conv.\ check & $A^{(K=0)}=15.9905$, $A^{(S=0)}=21.7980$; $A_2=40$: $\min S=-4.662$, $\min K=-54.361$ (joint $(-0.187,-54.361)$); conv.\ err.\ $(2.91\times 10^{-3}, 6.38\times 10^{-3})$ \\
+E7. General Solver & 50-digit Vandermonde FD & $\max\text{err}_S = 3.38\times 10^{-14}$, $\max\text{err}_K = 8.88\times 10^{-13}$ \\
+E8. Guard \& Cancel & Counterex.\ + $A=6.9$ + random rings & Backward counterex.\ rejected; $A=6.9$ mismatched $(3.84305, 24.40697)$; max diff err $(3.55\times 10^{-15}, 2.84\times 10^{-14})$ \\
+E9. Synthetic Motors & Gillespie 20k + LU + renewal & F1 CIs cover theory; Kin-1 $(25,65)$ $(3.5541, 15.2464)$, $(36,72)$ $(3.1974, 19.9544)$; $S_1=2304$ $(3.427642, 18.273303)$; odd/cutoff diff $< 4\times 10^{-10}$; Wald guard OK \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\paragraph*{Lean~4 formalization and axiom audit.}
+The companion project \texttt{lean/} (Lean~\texttt{v4.16.0}, Mathlib~\texttt{v4.16.0}) compiles cleanly via \texttt{lake build} across seven library modules containing 58 supporting algebraic, spectral, and discrete-structure propositions with zero errors, zero warnings, zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}:
+\begin{itemize}
+\item \texttt{Basic.lean} (7): cumulant map, scale invariance, and uniform-ring positivity.
+\item \texttt{HermitianTilt.lean} (5): general-$N$ positive definiteness of $-H_\theta$ and exact $N=2,3$ Floquet determinant identities.
+\item \texttt{LowerBoundConcavity.lean} (8): strict concavity along $Z_{m,h}$ and exact $N=2$ upper bounds.
+\item \texttt{PellZolotarevQuasiconcavity.lean} (14): bifurcation monotonicity, $N=3$ boundary factorizations, and 4-band-edge Steps~A--C including the 29-term $N_K>0$ expansion.
+\item \texttt{ContinuumElliptic.lean} (12): skewness and kurtosis branch identities, exact zero-residual degree-4 rational onset proof over $\mathbb{Q}$ for $c_S = 81\sqrt{2}/(32\pi^2)$, large-$A$ cancellation identities, and algebraic monotonicity and non-degeneracy inequalities of Theorem~S9.
+\item \texttt{MulticyclicBreaking.lean} (7): branched-trap factorization and Schur-complement limits, $\Theta$-graph Floquet identity, exact small-integer $e^A=7$ equal-affinity witness breaking both unicyclic floors, and algebraic lower bounds on the limiting two-channel slope functions.
+\item \texttt{FiniteThresholdCancellation.lean} (5): lifted-chain shift lemma under $S_1 > S_{\mathrm{back}}$, cyclic invariance, mixture CGF factorization \texttt{mixture\_cgf\_diff\_exact}, and the $(-5,3,4)$ backward-crossing counterexample.
+\end{itemize}
+Running \texttt{AxiomAudit.lean} confirms that all 50 audited main propositions depend strictly on the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). These Lean files formalize supporting algebraic, spectral, and discrete lemmas rather than complete machine-checked proofs of Theorems~S1--S15: analytic limit interchanges (including elliptic-integral differentiation, Dominated Convergence, and the two-channel $a \to \infty$ limit), ODE existence and uniqueness, and Markov stopping-time measure theory remain verified analytically and numerically in Secs.~S1--S11 and Table~S3 (reproducible via \texttt{tests/verify\_all\_theorems.py} and \texttt{tests/verify\_extensions.py}).
+
+\end{document}
