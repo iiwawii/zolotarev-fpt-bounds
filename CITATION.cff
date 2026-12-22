@@ -16,6 +16,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25531808"
     description: "Zenodo concept DOI (represents all versions)"
+  - type: url
+    value: "https://hexagonmath.org/2612.06037"
+    description: "Hexagon preprint (hexagon:2612.06037)"
 repository-code: "https://github.com/iiwawii/zolotarev-fpt-bounds"
 url: "https://github.com/iiwawii/zolotarev-fpt-bounds"
 abstract: >-

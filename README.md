@@ -1,6 +1,6 @@
 # Zolotarev Spectral Bounds on First-Passage-Time Skewness and Kurtosis in Markov Networks
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25531809.svg)](https://doi.org/10.5281/zenodo.25531809)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25531809.svg)](https://doi.org/10.5281/zenodo.25531809) [![Hexagon](https://img.shields.io/badge/Hexagon-2612.06037-2b6cb0)](https://hexagonmath.org/2612.06037)
 
 Author: Maolin Wang
 
@@ -11,6 +11,7 @@ This repository contains the paper, standalone Python solvers, and supporting Le
 - Verification suites: [`tests/`](tests/) (`verify_all_theorems.py` and `verify_extensions.py`)
 - Lean 4 modules: [`lean/`](lean/) (58 supporting algebraic, spectral, and discrete-structure lemmas; 50 audited with standard axioms only)
 - Zenodo archive (v1.0.0): [https://doi.org/10.5281/zenodo.25531809](https://doi.org/10.5281/zenodo.25531809) (all versions: [https://doi.org/10.5281/zenodo.25531808](https://doi.org/10.5281/zenodo.25531808))
+- Hexagon preprint: [hexagon:2612.06037](https://hexagonmath.org/2612.06037)
 
 ## Core method
 

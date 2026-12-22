@@ -20,5 +20,19 @@
     "elliptic integrals",
     "Lean 4"
   ],
-  "notes": "AI disclosure: Maolin Wang selected and formulated the research topic and takes responsibility for the content; most mathematical proofs were developed with assistance from Gemini 4 Neon, GPT-6.2, and GPT-6.3. Analytic limit interchanges, ODE existence/uniqueness, and Markov stopping-time measure theory remain paper-level proofs in paper/main.pdf."
+  "notes": "AI disclosure: Maolin Wang selected and formulated the research topic and takes responsibility for the content; most mathematical proofs were developed with assistance from Gemini 4 Neon, GPT-6.2, and GPT-6.3. Analytic limit interchanges, ODE existence/uniqueness, and Markov stopping-time measure theory remain paper-level proofs in paper/main.pdf.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/iiwawii/zolotarev-fpt-bounds",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://hexagonmath.org/2612.06037",
+      "relation": "isIdenticalTo",
+      "resource_type": "publication-preprint",
+      "scheme": "url"
+    }
+  ]
 }
